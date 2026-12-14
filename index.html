@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo à Endzone</title>
+<meta name="claude:search" content="Site em português sobre a NFL para brasileiros que estão começando a acompanhar o futebol americano. Traz um guia para iniciantes com simulador de descidas, posições com diagrama do campo, glossário, regras e penalidades, os 32 times, um quiz para escolher um time e onde assistir no Brasil. Visual grafite e dourado, com o desenho de um gramado verde como numa transmissão esportiva. Também chamado de Rumo à Endzone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header><div class="in">
+  <a class="logo" href="#home" aria-label="Rumo à Endzone, página inicial">
+    <img src="img/logo-marca.png" alt="" width="85" height="40">
+    Rumo à Endzone
+  </a>
+  <nav id="nav" aria-label="Seções do site">
+    <a href="#home">Início</a>
+    <a href="#comece">Comece por aqui</a>
+    <a href="#posicoes">Posições</a>
+    <a href="#regras">Regras</a>
+    <a href="#glossario">Glossário</a>
+    <a href="#times">Times</a>
+    <a href="#quiz">Escolha seu time</a>
+    <a href="#assistir">Onde assistir</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+
+<section class="page" id="p-home" data-t="Início">
+  <div class="band hero"><div class="wrap">
+    <h1>Futebol americano, explicado para quem está chegando agora</h1>
+    <p>Regras, posições, times e onde assistir, tudo em português e sem pressupor que você já sabe o que é um <i>down</i>.</p>
+    <div class="acts"><a class="btn y" href="#comece">Comece por aqui</a><a class="btn" href="#quiz">Descubra seu time</a></div>
+    <svg class="field" viewBox="0 0 1200 520" role="img" aria-label="Campo de futebol americano visto de cima, com end zones, linhas de jarda, a linha de scrimmage azul e a linha amarela do first down">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9150"/><stop offset="1" stop-color="#1e7a40"/></linearGradient></defs>
+      <rect width="1200" height="520" fill="url(#g1)"/>
+      <g id="stripes"></g>
+      <rect x="0" y="0" width="100" height="520" fill="#0d4f2a"/><rect x="1100" y="0" width="100" height="520" fill="#0d4f2a"/>
+      <text x="50" y="260" transform="rotate(-90 50 260)" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="46" opacity=".9">END ZONE</text>
+      <text x="1150" y="260" transform="rotate(90 1150 260)" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="46" opacity=".9">END ZONE</text>
+      <g id="ylines" stroke="#fff" stroke-width="3" opacity=".85"></g>
+      <g id="nums" fill="#fff" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="44" text-anchor="middle" opacity=".9"></g>
+      <rect x="2" y="2" width="1196" height="516" fill="none" stroke="#fff" stroke-width="5"/>
+      <line x1="350" y1="0" x2="350" y2="520" stroke="var(--blue)" stroke-width="7"/>
+      <line x1="450" y1="0" x2="450" y2="520" stroke="var(--acc)" stroke-width="7"/>
+      <g transform="translate(350 300)"><ellipse rx="24" ry="14" fill="#000" opacity=".25" transform="translate(5 8)"/><ellipse rx="24" ry="14" fill="#8a4b22"/><path d="M-10 0h20M-6-4v8M-2-4v8M2-4v8M6-4v8" stroke="#fff" stroke-width="2"/></g>
+      <g font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="22">
+        <rect x="190" y="36" width="150" height="58" rx="8" fill="var(--blue)"/><text x="265" y="60" fill="#fff" text-anchor="middle">linha de</text><text x="265" y="84" fill="#fff" text-anchor="middle">scrimmage</text>
+        <rect x="460" y="36" width="170" height="58" rx="8" fill="var(--acc)"/><text x="545" y="60" fill="#111" text-anchor="middle">faltam 10 jardas</text><text x="545" y="84" fill="#111" text-anchor="middle">p/ o first down</text>
+        <rect x="660" y="430" width="210" height="40" rx="8" fill="#0009"/><text x="765" y="457" fill="#fff" text-anchor="middle">meio do campo: jarda 50</text>
+      </g>
+    </svg>
+  </div></div>
+  <div class="champ"><div class="wrap"><b>Atual campeão: Seattle Seahawks</b><span>Venceram o Super Bowl LX por 29 a 13 sobre o New England Patriots, em fevereiro de 2026. É o segundo título da equipe.</span><a href="#time-sea">Conheça o time</a></div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Quatro passos para entender um jogo</h2>
+    <p class="mute">Siga nesta ordem. Em meia hora você já acompanha uma partida inteira.</p>
+    <div class="steps">
+      <a href="#comece"><h3>Entenda o objetivo</h3><p>Como se marca ponto, o que são as descidas e por que o relógio para tanto.</p></a>
+      <a href="#posicoes"><h3>Conheça as posições</h3><p>Quem é o quarterback, quem protege, quem corre e quem derruba.</p></a>
+      <a href="#regras"><h3>Decifre a bandeira amarela</h3><p>As faltas mais comuns e o que cada gesto do árbitro significa.</p></a>
+      <a href="#quiz"><h3>Escolha um time</h3><p>Torcer é o que transforma curiosidade em paixão. Faça o quiz.</p></a>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>A NFL em números</h2>
+    <div class="facts">
+      <div class="fact"><b>32</b>times, divididos em duas conferências (AFC e NFC) com quatro divisões cada.</div>
+      <div class="fact"><b>17</b>jogos de temporada regular por time, ao longo de 18 semanas, de setembro a janeiro.</div>
+      <div class="fact"><b>14</b>times vão aos playoffs, sete por conferência, que terminam no Super Bowl em fevereiro.</div>
+      <div class="fact"><b>11</b>jogadores de cada lado em campo. O elenco completo de um time passa de 50.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ COMECE POR AQUI ============ -->
+
+<section class="page" id="p-comece" data-t="Comece por aqui">
+  <div class="band"><div class="wrap">
+    <h1>O jogo em sete lições</h1>
+    <p class="mute">Leia em ordem. Sempre que der, comparamos com o futebol que você já conhece.</p>
+    <div class="toc"><a href="#l1" data-j>Objetivo</a><a href="#l2" data-j>Campo</a><a href="#l3" data-j>Descidas</a><a href="#l4" data-j>Pontuação</a><a href="#l5" data-j>Posse de bola</a><a href="#l6" data-j>Tempo</a><a href="#l7" data-j>Temporada</a></div>
+
+    <div class="lesson" id="l1">
+      <div><h2>Levar a bola até a end zone do adversário</h2>
+      <p>Assim como no futebol, dois times de 11 jogadores disputam um campo e querem marcar mais pontos. A diferença é que, em vez de colocar a bola num gol, o time precisa <b>carregá-la ou recebê-la dentro da área final do adversário</b>, a <i>end zone</i>.</p>
+      <p>A bola só avança de dois jeitos: alguém <b>corre</b> com ela nas mãos ou alguém <b>lança um passe</b> para um companheiro à frente.</p></div>
+      <div class="tip"><b>A grande diferença para o futebol</b>Aqui o jogo é feito de lances curtos. Cada jogada dura poucos segundos, o juiz apita e os times se reorganizam. É quase como uma partida de xadrez com pausas entre os lances.</div>
+    </div>
+
+    <div class="lesson" id="l2">
+      <div><h2>Um campo de 100 jardas, marcado como uma régua</h2>
+      <p>O campo tem 100 jardas entre as duas end zones, mais 10 jardas de end zone em cada ponta. Uma jarda equivale a cerca de 0,91 m, então o campo inteiro tem perto de 110 m por 49 m, quase o tamanho de um campo de futebol.</p>
+      <p>As linhas brancas marcam cada 5 jardas, e os números contam a distância até a end zone mais próxima: vão de 10 até 50 no meio do campo e voltam a 10.</p></div>
+      <div class="tip"><b>As linhas coloridas são da TV</b>Na transmissão, a linha <b class="hl-azul">azul</b> mostra onde a jogada começa (a linha de scrimmage) e a <b class="hl-amarelo">amarela</b> mostra até onde o ataque precisa chegar. Elas não existem no gramado de verdade.</div>
+    </div>
+
+    <div class="lesson" id="l3">
+      <div><h2>Quatro tentativas para avançar 10 jardas</h2>
+      <p>Esta é a regra mais importante. O ataque tem <b>quatro tentativas</b>, chamadas de <i>downs</i> ou descidas, para avançar <b>10 jardas</b>. Se conseguir, ganha um novo <b>first down</b> e mais quatro tentativas. Se não conseguir, perde a bola.</p>
+      <p>Por isso o placar da TV mostra algo como <b>"3rd &amp; 4"</b>: terceira descida, faltam 4 jardas.</p>
+      <p>Na prática, quando chega à 4ª descida, o time costuma chutar: um <i>punt</i>, que manda a bola para longe e dificulta a vida do adversário, ou um <i>field goal</i>, se estiver perto o bastante.</p></div>
+      <div class="sim" aria-live="polite">
+        <div class="sb"><div><div class="dd" id="sDown">1st &amp; 10</div><div id="sPos" class="small"></div></div><div class="small">Pontos: <b id="sPts">0</b></div></div>
+        <div class="track" aria-hidden="true"><i class="los" id="tLos"></i><i class="fd" id="tFd"></i><div class="ball" id="tBall"></div><span>END ZONE</span></div>
+        <div class="ctl" id="sCtl">
+          <button data-g="4">Corrida (+4)</button>
+          <button data-g="18">Passe longo (+18)</button>
+          <button data-g="0">Passe incompleto</button>
+          <button data-g="-7">Sack (−7)</button>
+          <button id="sFg" class="y">Field goal</button>
+          <button id="sPunt">Punt</button>
+          <button id="sReset">Recomeçar</button>
+        </div>
+        <p class="msg" id="sMsg">Simulador: você tem a bola na sua jarda 25. Escolha uma jogada e veja as descidas mudarem.</p>
+      </div>
+    </div>
+
+    <div class="lesson" id="l4">
+      <div><h2>Quatro jeitos de pontuar</h2>
+      <p>O touchdown é o "gol" do futebol americano, mas vale 6 pontos e dá direito a uma tentativa extra. Depois dele, o time escolhe entre um chute fácil, que vale 1 ponto, ou uma nova jogada a partir da linha de 2 jardas, que vale 2.</p>
+      <p>Quando o ataque emperra, chutar a bola entre as traves (field goal) ainda rende 3 pontos.</p></div>
+      <div class="pts">
+        <div><b>6</b><span><strong>Touchdown.</strong> Entrar na end zone com a bola, correndo ou recebendo um passe.</span></div>
+        <div><b>3</b><span><strong>Field goal.</strong> Chute que passa entre as traves em forma de "Y", acima do travessão.</span></div>
+        <div><b>2</b><span><strong>Safety</strong> (para a defesa). Derrubar o portador da bola dentro da própria end zone dele. Também vale 2 a <strong>conversão de dois pontos</strong> após um touchdown.</span></div>
+        <div><b>1</b><span><strong>Ponto extra.</strong> Chute curto depois do touchdown. Raramente erram.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="l5">
+      <div><h2>Ataque e defesa trocam de lugar quando a bola muda de dono</h2>
+      <p>Diferente do futebol, cada time tem jogadores diferentes para atacar e para defender. Quando a posse muda, os 11 jogadores em campo saem e entram outros 11.</p>
+      <p>A bola troca de lado depois de um <b>ponto marcado</b> (o time que pontuou dá o pontapé, o <i>kickoff</i>), de um <b>punt</b>, de uma <b>4ª descida que falhou</b> ou de um <b>turnover</b>: quando a defesa intercepta um passe (<i>interception</i>) ou recupera uma bola solta (<i>fumble</i>).</p></div>
+      <div class="tip"><b>Turnover é como um contra-ataque</b>Uma interceptação muda o jogo na hora, como um roubo de bola no meio-campo. Por isso a torcida explode quando a defesa pega a bola.</div>
+    </div>
+
+    <div class="lesson" id="l6">
+      <div><h2>60 minutos de relógio que viram três horas de transmissão</h2>
+      <p>A partida tem <b>quatro quartos de 15 minutos</b>, com intervalo depois do segundo. O relógio para com frequência: em passes incompletos, quando o jogador sai pela lateral, depois de pontos, em faltas e nos pedidos de tempo (cada time tem três por tempo).</p>
+      <p>Faltando dois minutos para o fim de cada tempo, há uma pausa automática, o <i>two-minute warning</i>. É quando os finais de jogo ficam emocionantes.</p>
+      <p>Se termina empatado, há uma prorrogação de 10 minutos. Na temporada regular o jogo pode acabar empatado; nos playoffs, segue até alguém vencer.</p></div>
+      <div class="tip"><b>Por que o relógio importa tanto</b>Quem está ganhando prefere correr com a bola, que mantém o relógio andando. Quem está perdendo passa a bola e tenta sair pela lateral para parar o tempo. Entender isso é entender a estratégia dos minutos finais.</div>
+    </div>
+
+    <div class="lesson" id="l7">
+      <div><h2>De setembro a fevereiro, sem rebaixamento</h2>
+      <p>A temporada regular tem 18 semanas e 17 jogos por time, cada um com uma semana de folga (<i>bye week</i>). Os jogos são principalmente aos domingos, com partidas também às quintas e segundas à noite.</p>
+      <p>Em janeiro começam os playoffs, em mata-mata. Os campeões das duas conferências se enfrentam no <b>Super Bowl</b>, no começo de fevereiro.</p>
+      <p>Não existe rebaixamento. Para equilibrar a liga, os piores times escolhem primeiro os novos jogadores vindos das universidades, no <b>Draft</b>, em abril.</p></div>
+      <div class="tip"><b>Equilíbrio é a marca da NFL</b>Com o Draft e um teto de salários igual para todos, um time ruim pode virar candidato ao título em um ou dois anos. Torcer para um azarão aqui não é causa perdida.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ POSIÇÕES ============ -->
+
+<section class="page" id="p-posicoes" data-t="Posições">
+  <div class="band"><div class="wrap">
+    <h1>Quem é quem em campo</h1>
+    <p class="mute">Toque em um jogador no diagrama para ver o que ele faz. Esta é uma formação comum; os times mudam o desenho a cada jogada.</p>
+    <div class="form">
+      <svg id="formSvg" viewBox="0 0 800 440" role="img" aria-label="Formação de ataque à esquerda e de defesa à direita, separados pela linha de scrimmage">
+        <g stroke="#fff" opacity=".35" stroke-width="2"><line x1="160" y1="0" x2="160" y2="440"/><line x1="280" y1="0" x2="280" y2="440"/><line x1="520" y1="0" x2="520" y2="440"/><line x1="640" y1="0" x2="640" y2="440"/></g>
+        <line x1="402" y1="0" x2="402" y2="440" stroke="var(--blue)" stroke-width="5"/>
+        <text x="20" y="34" fill="#fff" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="30">Ataque →</text>
+        <text x="780" y="34" fill="#fff" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="30" text-anchor="end">Defesa</text>
+        <text x="410" y="432" fill="#cfe3ff" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="16">linha de scrimmage</text>
+        <g id="formPlayers" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="17" text-anchor="middle"></g>
+      </svg>
+    </div>
+    <div class="units" id="units"></div>
+  </div></div>
+</section>
+
+<!-- ============ REGRAS ============ -->
+
+<section class="page" id="p-regras" data-t="Regras">
+  <div class="band"><div class="wrap">
+    <h1>A bandeira amarela, decifrada</h1>
+    <p class="mute">Quando um árbitro vê uma falta, ele joga uma bandeira amarela no gramado. Depois da jogada, explica a falta com um gesto e anuncia a punição no microfone.</p>
+    <div class="two">
+      <div class="card"><h3><svg class="flagicon" viewBox="0 0 22 16"><path d="M2 1h18l-4 7 4 7H2z" fill="var(--acc)" stroke="#111"/></svg>Como funciona a punição</h3><p>Quase toda falta custa <b>jardas</b>: a bola anda 5, 10 ou 15 jardas contra o time que errou. Algumas também dão <b>first down automático</b> para o ataque. O time prejudicado pode <b>recusar a falta</b> se o resultado da jogada for melhor para ele.</p></div>
+      <div class="card"><h3><svg class="flagicon" viewBox="0 0 22 16"><path d="M2 1h18l-4 7 4 7H2z" fill="var(--red)" stroke="#111"/></svg>O desafio do técnico</h3><p>O técnico pode atirar uma <b>bandeira vermelha</b> para pedir revisão em vídeo de um lance, como o VAR. Tem dois desafios por jogo e ganha um terceiro se acertar ambos. Se errar, perde um pedido de tempo. Pontos e turnovers são revisados automaticamente.</p></div>
+    </div>
+    <h2>As faltas que você mais vai ver</h2>
+    <div class="ff" id="flagFilter" role="group" aria-label="Filtrar por time que comete">
+      <button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="ataque">Do ataque</button><button aria-pressed="false" data-f="defesa">Da defesa</button><button aria-pressed="false" data-f="ambos">De qualquer lado</button>
+    </div>
+    <div class="flags" id="flags"></div>
+  </div></div>
+</section>
+
+<!-- ============ GLOSSÁRIO ============ -->
+
+<section class="page" id="p-glossario" data-t="Glossário">
+  <div class="band"><div class="wrap">
+    <h1>Glossário: o inglês da transmissão em português claro</h1>
+    <p class="mute">Os narradores brasileiros usam muitos termos em inglês. Procure aqui sempre que ouvir um que não conhece.</p>
+    <div class="search"><label for="glQ" class="small">Buscar termo</label><input id="glQ" type="search" placeholder="Ex.: sack, red zone, punt" autocomplete="off"><span id="glN" class="small mute"></span></div>
+    <dl class="gl" id="gl"></dl>
+  </div></div>
+</section>
+
+<!-- ============ TIMES ============ -->
+
+<section class="page" id="p-times" data-t="Times">
+  <div class="band"><div class="wrap">
+    <h1>Os 32 times da NFL</h1>
+    <p class="mute">A liga se divide em duas conferências, AFC e NFC, cada uma com quatro divisões de quatro times. Os times da mesma divisão se enfrentam duas vezes por temporada e são os rivais mais tradicionais.</p>
+    <div class="legend small mute"><span>O número à direita é a quantidade de títulos do Super Bowl.</span></div>
+    <div id="teamList"></div>
+  </div></div>
+</section>
+
+<!-- ============ TIME (detalhe) ============ -->
+
+<section class="page" id="p-time" data-t="Time"><div id="teamPage"></div></section>
+
+<!-- ============ QUIZ ============ -->
+
+<section class="page" id="p-quiz" data-t="Escolha seu time">
+  <div class="band"><div class="wrap">
+    <h1>Para qual time você vai torcer?</h1>
+    <p class="mute">Responda cinco perguntas e receba uma sugestão. É só uma brincadeira para dar o primeiro passo: no fim, o time certo é aquele que te faz vibrar.</p>
+    <form class="qz" id="quiz"></form>
+    <p id="qWarn" class="small aviso" aria-live="polite"></p>
+    <div class="res" id="qRes" aria-live="polite"></div>
+  </div></div>
+</section>
+
+<!-- ============ ONDE ASSISTIR ============ -->
+
+<section class="page" id="p-assistir" data-t="Onde assistir">
+  <div class="band"><div class="wrap">
+    <h1>Onde assistir à NFL no Brasil</h1>
+    <p class="mute">Temporada 2026/2027. Os direitos de transmissão mudam de um ano para outro; informações conferidas em dezembro de 2026.</p>
+    <div class="ch" id="channels"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Os horários no fuso de Brasília</h2>
+    <p>Os jogos seguem horários fixos nos EUA. Como só lá existe horário de verão, a diferença muda no meio da temporada: até o início de novembro os jogos começam uma hora mais cedo no Brasil.</p>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Faixa</th><th>Set. a início de nov.</th><th>Nov. a fev.</th></tr></thead>
+      <tbody>
+        <tr><td>Quinta à noite</td><td><b>21h15</b></td><td><b>22h15</b></td></tr>
+        <tr><td>Domingo, primeiros jogos</td><td><b>14h</b></td><td><b>15h</b></td></tr>
+        <tr><td>Domingo, jogos da tarde</td><td><b>17h05 / 17h25</b></td><td><b>18h05 / 18h25</b></td></tr>
+        <tr><td>Domingo à noite</td><td><b>21h20</b></td><td><b>22h20</b></td></tr>
+        <tr><td>Segunda à noite</td><td><b>21h15</b></td><td><b>22h15</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small mute nota">Jogos internacionais, de feriados e dos playoffs podem ter horários diferentes.</p>
+  </div></div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="page" id="p-sobre" data-t="Sobre">
+  <div class="band"><div class="wrap">
+    <h1>Feito para o fã brasileiro que está começando</h1>
+    <img class="logo-sobre" src="img/logo.png" alt="Logo do Rumo à Endzone: uma bola de futebol americano dourada com as letras RE">
+    <p>O <b>Rumo à Endzone</b> nasceu de uma ideia simples: a NFL cresce rápido no Brasil, mas quase todo conteúdo parte do princípio de que você já entende o jogo. Aqui é o contrário. Explicamos do zero, em português, com comparações com o futebol que a gente conhece desde criança.</p>
+    <p>O site está sendo construído em etapas. Agora você encontra o guia para iniciantes, as posições, as regras, o glossário, os 32 times, o quiz e onde assistir. Em breve chegam o calendário da temporada, uma página sobre o Super Bowl, a NFL no Brasil, notícias e a classificação atualizada.</p>
+    <div class="card estreito"><h3>Aviso</h3><p class="flush">Este é um site independente, feito por fãs, sem ligação com a NFL ou com os times. Nomes de times e competições pertencem aos seus donos.</p></div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="rodape-marca"><img src="img/logo-marca.png" alt=""><div><b class="marca">Rumo à Endzone</b><br><span class="small">A NFL explicada em português. Site independente, sem ligação oficial com a liga.</span></div></div>
+  <nav aria-label="Rodapé"><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- Campo da home ---------- */
+{
+  let st='',yl='',nm='';
+  for(let i=0;i<20;i++) st+=`<rect x="${100+i*50}" y="0" width="50" height="520" fill="${i%2?'#000':'#fff'}" opacity=".04"/>`;
+  for(let y=0;y<=100;y+=5){const x=100+y*10;yl+=`<line x1="${x}" y1="0" x2="${x}" y2="520"${y%10?' opacity=".55"':''}/>`;}
+  for(let y=10;y<=90;y+=10){const x=100+y*10,n=y<=50?y:100-y;nm+=`<text x="${x}" y="150">${n}</text><text x="${x}" y="400" transform="rotate(180 ${x} 386)">${n}</text>`;}
+  $('#stripes').innerHTML=st;$('#ylines').innerHTML=yl;$('#nums').innerHTML=nm;
+}
+
+/* ---------- Simulador de descidas ---------- */
+const S={pos:25,down:1,first:35,pts:0};
+const ord=['1st','2nd','3rd','4th'];
+const where=p=>p<50?`na sua jarda ${p}`:p===50?'no meio do campo (jarda 50)':`na jarda ${100-p} do adversário`;
+function sDraw(msg){
+  const togo=S.first>=100?'Goal':S.first-S.pos;
+  $('#sDown').textContent=`${ord[S.down-1]} & ${togo}`;
+  $('#sPos').textContent=`Bola ${where(S.pos)} · ${S.down}ª descida`;
+  $('#sPts').textContent=S.pts;
+  const pct=p=>`calc(${p*0.91}% )`;
+  $('#tLos').style.left=pct(S.pos);$('#tBall').style.left=pct(S.pos);$('#tFd').style.left=pct(Math.min(S.first,100));
+  const fgDist=100-S.pos+17;
+  $('#sFg').textContent=`Field goal (${fgDist} jardas)`;
+  $('#sFg').disabled=fgDist>60;
+  if(msg) $('#sMsg').textContent=msg;
+}
+function sReset(msg){S.pos=25;S.down=1;S.first=35;sDraw(msg||'Nova posse: bola na sua jarda 25, 1ª descida e 10 jardas para avançar.');}
+function sPlay(g){
+  S.pos=Math.max(1,S.pos+g);
+  if(S.pos>=100){S.pts+=7;return sReset('TOUCHDOWN! São 6 pontos, mais 1 do ponto extra. Nova posse para você treinar.');}
+  if(S.pos>=S.first){S.down=1;S.first=Math.min(100,S.pos+10);return sDraw(`Ganhou ${g} jardas e passou da linha amarela: FIRST DOWN! O contador de descidas volta para 1.`);}
+  S.down++;
+  if(S.down>4) return sReset('Quatro tentativas e não chegou nas 10 jardas: a bola vai para o adversário (turnover on downs). Recomeçando.');
+  const lost=g<0?`Perdeu ${-g} jardas.`:g===0?'Passe incompleto: a bola volta para onde estava e o relógio para.':`Ganhou ${g} jardas.`;
+  sDraw(`${lost} Agora é a ${S.down}ª descida.${S.down===4?' Na 4ª descida, a maioria dos times chuta: punt ou field goal.':''}`);
+}
+$('#sCtl').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g!==undefined) return sPlay(+b.dataset.g);
+  if(b.id==='sReset'){S.pts=0;return sReset();}
+  if(b.id==='sPunt') return sReset('Punt! Você chutou a bola para longe e o adversário começa lá atrás. Na vida real, agora a sua defesa entra em campo.');
+  if(b.id==='sFg'){const d=100-S.pos+17; if(d<=50){S.pts+=3;return sReset(`Field goal de ${d} jardas: BOA! São 3 pontos.`);} return sReset(`Field goal de ${d} jardas: errou! De longe é difícil, e o adversário fica com a bola.`);}
+});
+sDraw();
+
+/* ---------- Posições ---------- */
+const POS=[
+ {id:'qb',u:'of',n:'Quarterback',a:'QB',d:'O cérebro do ataque e a posição mais importante do esporte. Recebe a bola no início de cada jogada e decide: lança um passe, entrega para o running back ou corre ele mesmo. Costuma chamar a jogada no huddle e pode alterá-la na linha.'},
+ {id:'rb',u:'of',n:'Running back',a:'RB',d:'O corredor. Recebe a bola do quarterback e tenta ganhar jardas por entre os defensores. Também ajuda a proteger o QB e recebe passes curtos.'},
+ {id:'wr',u:'of',n:'Wide receiver',a:'WR',d:'O recebedor. Fica aberto perto das laterais, corre rotas combinadas e tenta pegar os passes. Precisa de velocidade e mãos seguras.'},
+ {id:'te',u:'of',n:'Tight end',a:'TE',d:'Meio bloqueador, meio recebedor. Fica colado à linha ofensiva: em uma jogada protege, na outra sai para receber passes.'},
+ {id:'ol',u:'of',n:'Linha ofensiva',a:'C · G · T',d:'Cinco jogadores enormes: um center (C), que passa a bola ao QB no snap, dois guards (G) e dois tackles (T). Não tocam na bola, mas sem eles não existe jogada: protegem o QB e abrem espaço para as corridas.'},
+ {id:'dl',u:'df',n:'Linha defensiva',a:'DT · DE',d:'Os defensores da frente, cara a cara com a linha ofensiva. Os defensive tackles (DT) seguram o meio contra as corridas; os defensive ends (DE) atacam pelas pontas tentando derrubar o QB, o famoso sack.'},
+ {id:'lb',u:'df',n:'Linebacker',a:'LB',d:'Ficam logo atrás da linha defensiva e fazem de tudo: param corridas, marcam recebedores e às vezes avançam para pressionar o QB (blitz). O do meio costuma comandar a defesa.'},
+ {id:'cb',u:'df',n:'Cornerback',a:'CB',d:'Marcam os wide receivers, quase sempre um contra um. São rápidos e tentam desviar ou interceptar os passes.'},
+ {id:'s',u:'df',n:'Safety',a:'S',d:'A última linha da defesa, lá no fundo. Evitam o passe longo e ajudam onde for preciso. São como os zagueiros da sobra no futebol.'},
+ {id:'k',u:'st',n:'Kicker',a:'K',d:'O especialista em chutes de field goal, ponto extra e kickoff. Entra poucas vezes, mas decide muitos jogos no último segundo.'},
+ {id:'p',u:'st',n:'Punter',a:'P',d:'Chuta a bola para longe na 4ª descida (o punt), para deixar o adversário o mais distante possível da sua end zone.'},
+ {id:'ls',u:'st',n:'Long snapper',a:'LS',d:'Especialista em passar a bola por entre as pernas, com precisão e de longe, para o punter ou para quem segura a bola no field goal.'},
+ {id:'ret',u:'st',n:'Retornador',a:'KR · PR',d:'Recebe os chutes do adversário (kickoff ou punt) e tenta correr de volta o máximo possível. Um bom retorno pode virar touchdown.'}
+];
+const UN={of:['Ataque','of','O time com a bola. Objetivo: avançar e marcar pontos.'],df:['Defesa','df','O time sem a bola. Objetivo: parar o avanço e recuperar a posse.'],st:['Times especiais','st','Entram nas jogadas de chute: kickoff, punt, field goal e ponto extra.']};
+$('#units').innerHTML=Object.entries(UN).map(([k,[t,c,d]])=>`<div><h2>${t}</h2><p class="mute">${d}</p><div class="grid">${POS.filter(p=>p.u===k).map(p=>`<div class="card pos" id="pos-${p.id}"><span class="tag ${c}">${p.a}</span><h3>${p.n}</h3><p class="flush">${p.d}</p></div>`).join('')}</div></div>`).join('');
+const FP=[['T',380,130,'ol'],['G',380,170,'ol'],['C',380,210,'ol'],['G',380,250,'ol'],['T',380,290,'ol'],['TE',380,335,'te'],['QB',330,210,'qb'],['RB',265,210,'rb'],['WR',380,48,'wr'],['WR',380,392,'wr'],
+ ['DE',426,105,'dl',1],['DT',426,188,'dl',1],['DT',426,232,'dl',1],['DE',426,315,'dl',1],['LB',495,150,'lb',1],['LB',495,210,'lb',1],['LB',495,270,'lb',1],['CB',428,48,'cb',1],['CB',428,392,'cb',1],['S',610,160,'s',1],['S',610,280,'s',1]];
+$('#formPlayers').innerHTML=FP.map(([t,x,y,id,d])=>`<g data-p="${id}" tabindex="0" role="button" aria-label="${t}: ver descrição"><circle cx="${x}" cy="${y}" r="19" fill="${d?'#0c3d25':'#ffd400'}" stroke="${d?'#fff':'#111'}" stroke-width="2"/><text x="${x}" y="${y+6}" fill="${d?'#fff':'#111'}">${t}</text></g>`).join('');
+function showPos(id){const el=$('#pos-'+id);if(!el)return;$$('.pos.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'});}
+$('#formPlayers').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)showPos(g.dataset.p);});
+$('#formPlayers').addEventListener('keydown',e=>{const g=e.target.closest('[data-p]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPos(g.dataset.p);}});
+
+/* ---------- Regras ---------- */
+const FL=[
+ ['False start','Saída falsa','5 jardas','ataque','Um jogador do ataque se mexe antes do snap, como se a jogada tivesse começado.','Gira os antebraços um em volta do outro na frente do corpo.'],
+ ['Offside','Impedimento da defesa','5 jardas','defesa','Um defensor cruza a linha de scrimmage antes do snap. Se encosta em alguém, chama-se encroachment.','Mãos na cintura.'],
+ ['Holding','Segurar o adversário','10 jardas (ataque) ou 5 jardas e first down (defesa)','ambos','Agarrar ou puxar um adversário para impedir que ele se movimente. A falta mais comum do jogo.','Segura o próprio punho na frente do peito.'],
+ ['Pass interference','Interferência no passe','Defesa: bola vai ao local da falta e é first down. Ataque: 10 jardas','ambos','Contato ilegal com um jogador que tenta pegar o passe, quando a bola está no ar. Pode mudar um jogo inteiro.','Empurra o ar para a frente com as duas mãos abertas.'],
+ ['Delay of game','Atraso de jogo','5 jardas','ataque','O ataque não começou a jogada antes de o relógio de 40 segundos zerar.','Cruza os braços dobrados na frente do peito.'],
+ ['Too many men','Jogadores demais em campo','5 jardas','ambos','Mais de 11 jogadores em campo no momento do snap.','As duas mãos sobre a cabeça.'],
+ ['Facemask','Agarrar a máscara','15 jardas','ambos','Puxar ou torcer a grade de proteção do capacete de um adversário. É punida com rigor por causa do risco de lesão no pescoço.','Faz o gesto de agarrar e puxar para baixo uma máscara na frente do rosto.'],
+ ['Unnecessary roughness','Violência desnecessária','15 jardas','ambos','Contato excessivo ou desnecessário, como atingir alguém já fora da jogada ou depois do apito.','Bate o punho de uma mão sobre o da outra, acima da cabeça (sinal de falta pessoal).'],
+ ['Roughing the passer','Falta contra o quarterback','15 jardas e first down','defesa','Atingir o quarterback depois que ele já lançou a bola, ou mirar a cabeça ou os joelhos dele.','Sinal de falta pessoal seguido de um movimento de arremesso.'],
+ ['Unsportsmanlike conduct','Conduta antidesportiva','15 jardas','ambos','Provocações, gestos ofensivos ou comemorações proibidas.','Braços abertos para os lados, palmas para baixo.'],
+ ['Intentional grounding','Jogar a bola fora de propósito','Perde a descida e a bola volta ao local do lançamento','ataque','O quarterback, prestes a sofrer um sack, joga a bola onde não há nenhum recebedor só para evitar a perda de jardas.','Balança as mãos abertas na diagonal, na frente do corpo.'],
+ ['Illegal contact','Contato ilegal','5 jardas e first down','defesa','O defensor encosta no recebedor depois das primeiras 5 jardas da rota, antes de a bola ser lançada.','Empurra o ar uma vez com a mão aberta.']
+];
+let flagF='all';
+function drawFlags(){
+  $('#flags').innerHTML=FL.filter(f=>flagF==='all'||f[3]===flagF).map(([en,pt,yd,who,d,sig])=>`<div class="card flag"><span class="who">${who==='ambos'?'Ataque ou defesa':who==='ataque'?'Cometida pelo ataque':'Cometida pela defesa'}</span><h3 class="flush">${en}</h3><span class="mute small sub">${pt}</span><span class="yd">${yd}</span><p class="flush">${d}</p><span class="sig">Gesto do árbitro: ${sig}</span></div>`).join('');
+}
+$('#flagFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flagF=b.dataset.f;$$('#flagFilter button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFlags();});
+drawFlags();
+
+/* ---------- Glossário ---------- */
+const GL=[
+ ['Audible','','Quando o quarterback muda a jogada na linha, em cima da hora, ao ler a defesa.'],
+ ['Blitz','','Quando a defesa manda mais jogadores que o normal (linebackers ou defensive backs) para pressionar o quarterback.'],
+ ['Bye week','semana de folga','A semana em que o time não joga. Cada time tem uma por temporada.'],
+ ['Challenge','desafio','Pedido do técnico para revisar um lance no vídeo, jogando uma bandeira vermelha no campo.'],
+ ['Completion','passe completo','Passe pego por um companheiro. O percentual de passes completos mede a precisão do quarterback.'],
+ ['Down','descida','Cada tentativa do ataque. São quatro para avançar 10 jardas.'],
+ ['Draft','','O recrutamento anual de jogadores universitários. Os piores times da temporada escolhem primeiro.'],
+ ['End zone','zona final','A área de 10 jardas em cada ponta do campo. Entrar nela com a bola é touchdown.'],
+ ['Extra point','ponto extra, PAT','Chute curto depois do touchdown, que vale 1 ponto.'],
+ ['Fair catch','recepção livre','Sinal de braço erguido do retornador: ele promete não correr com a bola e, em troca, não pode ser atingido.'],
+ ['Field goal','','Chute entre as traves que vale 3 pontos.'],
+ ['First down','primeira descida','Novo conjunto de quatro tentativas, conquistado ao avançar 10 jardas.'],
+ ['Free agency','agência livre','Período em que jogadores sem contrato podem assinar com qualquer time.'],
+ ['Fumble','','Quando o portador perde a bola antes de ser derrubado. Quem pegar primeiro fica com ela.'],
+ ['Hail Mary','','Passe longuíssimo e desesperado para a end zone, no último lance. O nome vem da oração Ave-Maria.'],
+ ['Handoff','','Entrega da bola de mão em mão, do quarterback para o running back.'],
+ ['Huddle','','A rodinha dos jogadores antes de cada jogada, em que o quarterback diz o que vai ser feito.'],
+ ['Interception','interceptação, pick','Quando um defensor pega um passe do ataque. A bola passa a ser do time dele.'],
+ ['Kickoff','pontapé','O chute que inicia cada tempo e que recomeça o jogo depois de pontos marcados.'],
+ ['Line of scrimmage','linha de scrimmage','Linha imaginária onde a bola está no início da jogada. Separa ataque e defesa.'],
+ ['MVP','','Most Valuable Player, o jogador mais valioso. Existe o da temporada e o do Super Bowl.'],
+ ['No-huddle','ataque sem rodinha','Quando o ataque emenda jogadas sem fazer o huddle, para cansar a defesa ou economizar tempo.'],
+ ['Onside kick','chute curto','Kickoff curtinho, de propósito, para tentar recuperar a própria bola. Usado por quem está perdendo no fim.'],
+ ['Pick-six','','Interceptação devolvida até a end zone: touchdown da defesa, ou seja, 6 pontos.'],
+ ['Play-action','','Jogada em que o quarterback finge entregar a bola para a corrida e depois lança um passe.'],
+ ['Playoffs','','O mata-mata depois da temporada regular, com 14 times, até o Super Bowl.'],
+ ['Pocket','bolsão','O espaço protegido pela linha ofensiva onde o quarterback fica para lançar.'],
+ ['Punt','','Chute longo na 4ª descida, para afastar o adversário da sua end zone.'],
+ ['Red zone','zona vermelha','Área entre a linha de 20 jardas e a end zone do adversário. Estar ali é chance real de pontuar.'],
+ ['Rookie','novato','Jogador em sua primeira temporada na NFL.'],
+ ['Rushing','jogo corrido','Jardas ganhas correndo com a bola, sem passe.'],
+ ['Sack','','Derrubar o quarterback atrás da linha de scrimmage antes de ele lançar. Muito comemorado pela defesa.'],
+ ['Safety (ponto)','','2 pontos para a defesa quando ela derruba o portador da bola dentro da própria end zone dele.'],
+ ['Scramble','','Quando o quarterback foge da pressão e sai correndo com a bola.'],
+ ['Seed','cabeça de chave','A posição de cada time no chaveamento dos playoffs. O seed 1 de cada conferência descansa na primeira rodada.'],
+ ['Shotgun','','Formação em que o quarterback recebe a bola alguns metros atrás do center, em vez de logo atrás dele.'],
+ ['Snap','','O passe do center para o quarterback, por entre as pernas, que dá início a cada jogada.'],
+ ['Super Bowl','','A final da NFL, disputada em fevereiro entre os campeões da AFC e da NFC.'],
+ ['Tackle','','O ato de derrubar o portador da bola. Também é o nome de duas posições: tackle ofensivo e defensivo.'],
+ ['Touchback','','Quando a bola de um chute termina na end zone e ninguém corre com ela. O ataque recomeça numa posição fixa.'],
+ ['Touchdown','','Entrar na end zone com a bola. Vale 6 pontos.'],
+ ['Turnover','perda de posse','Quando o ataque perde a bola por interceptação ou fumble.'],
+ ['Turnover on downs','','Perda da bola por não avançar 10 jardas nas quatro descidas.'],
+ ['Two-minute warning','aviso dos dois minutos','Pausa automática quando faltam dois minutos para o fim de cada tempo.'],
+ ['Two-point conversion','conversão de dois pontos','Em vez do chute do ponto extra, uma jogada a partir da linha de 2 jardas que vale 2 pontos.'],
+ ['Wild card','','Vaga nos playoffs para times que não venceram a divisão. São três por conferência.'],
+ ['YAC','jardas após a recepção','Yards after catch: o quanto o recebedor avança depois de pegar a bola.']
+];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function drawGl(){
+  const q=norm($('#glQ').value.trim());
+  const r=GL.filter(g=>!q||norm(g.join(' ')).includes(q));
+  $('#gl').innerHTML=r.map(([t,pt,d])=>`<div><dt>${t}${pt?`<small>${pt}</small>`:''}</dt><dd>${d}</dd></div>`).join('')||'<p>Nenhum termo encontrado. Tente outra palavra.</p>';
+  $('#glN').textContent=`${r.length} de ${GL.length} termos`;
+}
+$('#glQ').addEventListener('input',drawGl);drawGl();
+
+/* ---------- Times ---------- */
+// [sigla, nome, cidade, conf, divisão, desde, cor1, cor2, títulos[], lendas, curiosidade, tags]
+const T=[
+ ['BUF','Buffalo Bills','Buffalo, Nova York','AFC','Leste',1960,'#00338D','#C60C30',[],'Jim Kelly, Bruce Smith, Thurman Thomas','Chegou a quatro Super Bowls seguidos no começo dos anos 1990 e perdeu todos. A torcida, a "Bills Mafia", é famosa por ser fiel e festeira mesmo na neve.',['sofredor','frio','pequena','azul','drama']],
+ ['MIA','Miami Dolphins','Miami, Flórida','AFC','Leste',1966,'#008E97','#FC4C02',['VII','VIII'],'Dan Marino, Larry Csonka, o técnico Don Shula','Em 1972 fez a única temporada perfeita da era Super Bowl: venceu todos os jogos, inclusive a final.',['sol','grande','tradicao','verde','laranja']],
+ ['NE','New England Patriots','Região de Boston, Massachusetts','AFC','Leste',1960,'#002244','#C60C30',['XXXVI','XXXVIII','XXXIX','XLIX','LI','LIII'],'Tom Brady, o técnico Bill Belichick','Com Brady e Belichick, viveu a maior dinastia do século: seis títulos em 18 anos. Também chegou ao Super Bowl LX, mas perdeu.',['tradicao','frio','defesa','azul']],
+ ['NYJ','New York Jets','Região de Nova York (joga em Nova Jersey)','AFC','Leste',1960,'#125740','#FFFFFF',['III'],'Joe Namath, Curtis Martin','O Super Bowl III, em 1969, foi uma das maiores zebras da história: Namath garantiu a vitória antes do jogo e cumpriu.',['sofredor','grande','verde','frio']],
+ ['BAL','Baltimore Ravens','Baltimore, Maryland','AFC','Norte',1996,'#241773','#000000',['XXXV','XLVII'],'Ray Lewis, Ed Reed, Jonathan Ogden','O nome homenageia o poema "O Corvo", de Edgar Allan Poe, que viveu e morreu em Baltimore.',['defesa','recente','escura','frio']],
+ ['CIN','Cincinnati Bengals','Cincinnati, Ohio','AFC','Norte',1968,'#FB4F14','#000000',[],'Anthony Muñoz, Ken Anderson, Boomer Esiason','Chegou a três Super Bowls (1982, 1989 e 2022) e perdeu os três. O uniforme listrado de tigre é um dos mais reconhecíveis.',['sofredor','ataque','laranja']],
+ ['CLE','Cleveland Browns','Cleveland, Ohio','AFC','Norte',1946,'#311D00','#FF3C00',[],'Jim Brown, Otto Graham','Ganhou quatro títulos da NFL antes de existir o Super Bowl, mas nunca jogou uma final moderna. O nome homenageia o técnico fundador, Paul Brown.',['sofredor','frio','tradicao','laranja','pequena']],
+ ['PIT','Pittsburgh Steelers','Pittsburgh, Pensilvânia','AFC','Norte',1933,'#FFB612','#101820',['IX','X','XIII','XIV','XL','XLIII'],'Terry Bradshaw, Franco Harris, Joe Greene','Divide com os Patriots o recorde de seis títulos. A torcida gira a "Terrible Towel", uma toalha amarela, nos jogos.',['tradicao','defesa','frio','escura','pequena']],
+ ['HOU','Houston Texans','Houston, Texas','AFC','Sul',2002,'#03202F','#A71930',[],'J.J. Watt, Andre Johnson','O time mais novo da liga, criado em 2002. O estádio tem teto retrátil para fugir do calor texano.',['sol','grande','cupula','sofredor','vermelho']],
+ ['IND','Indianapolis Colts','Indianapolis, Indiana','AFC','Sul',1953,'#002C5F','#A2AAAD',['V','XLI'],'Peyton Manning, Johnny Unitas','Nasceu em Baltimore e se mudou para Indianapolis em 1984, de madrugada, em caminhões de mudança.',['cupula','azul','ataque','tradicao']],
+ ['JAX','Jacksonville Jaguars','Jacksonville, Flórida','AFC','Sul',1995,'#006778','#D7A22A',[],'Tony Boselli, Fred Taylor','Criado em 1995, chegou à final da AFC já no segundo ano de vida.',['sol','sofredor','verde']],
+ ['TEN','Tennessee Titans','Nashville, Tennessee','AFC','Sul',1960,'#0C2340','#4B92DB',[],'Warren Moon, Earl Campbell, Eddie George','Começou como Houston Oilers. Protagonizou o "Music City Miracle", uma virada no último lance dos playoffs de 2000.',['sofredor','azul','drama']],
+ ['DEN','Denver Broncos','Denver, Colorado','AFC','Oeste',1960,'#FB4F14','#002244',['XXXII','XXXIII','50'],'John Elway, Terrell Davis, Peyton Manning','Joga a cerca de 1.600 m de altitude, o que cansa os visitantes e ajuda os chutes a irem mais longe.',['frio','laranja','tradicao','defesa']],
+ ['KC','Kansas City Chiefs','Kansas City, Missouri','AFC','Oeste',1960,'#E31837','#FFB81C',['IV','LIV','LVII','LVIII'],'Patrick Mahomes, Len Dawson, Derrick Thomas','Dominou a década de 2020 com Patrick Mahomes. O Arrowhead Stadium é um dos estádios mais barulhentos do mundo. Jogou em São Paulo em 2025.',['recente','ataque','vermelho','frio','pequena']],
+ ['LV','Las Vegas Raiders','Las Vegas, Nevada','AFC','Oeste',1960,'#000000','#A5ACAF',['XI','XV','XVIII'],'Marcus Allen, Tim Brown, o dono Al Davis','Já passou por Oakland, Los Angeles, Oakland de novo e, desde 2020, Las Vegas. A imagem de time rebelde atrai fãs no mundo todo.',['escura','cupula','tradicao','drama']],
+ ['LAC','Los Angeles Chargers','Los Angeles, Califórnia','AFC','Oeste',1960,'#0080C6','#FFC20E',[],'LaDainian Tomlinson, Junior Seau, Dan Fouts','Mudou-se de San Diego para Los Angeles em 2017 e divide o estádio com os Rams. Enfrentou os Chiefs no jogo de São Paulo em 2025.',['sol','azul','ataque','sofredor']],
+ ['DAL','Dallas Cowboys','Região de Dallas, Texas','NFC','Leste',1960,'#003594','#869397',['VI','XII','XXVII','XXVIII','XXX'],'Troy Aikman, Emmitt Smith, Roger Staubach','Apelidado de "America\'s Team", é o time mais valioso do mundo e tem muitos fãs no Brasil. Enfrentou os Ravens no Maracanã em 2026.',['grande','tradicao','azul','cupula','drama']],
+ ['NYG','New York Giants','Região de Nova York (joga em Nova Jersey)','NFC','Leste',1925,'#0B2265','#A71930',['XXI','XXV','XLII','XLVI'],'Lawrence Taylor, Eli Manning, Michael Strahan','Venceu dois Super Bowls contra os Patriots de Brady, incluindo a vitória que acabou com a temporada invicta deles em 2008.',['grande','tradicao','azul','frio','defesa']],
+ ['PHI','Philadelphia Eagles','Filadélfia, Pensilvânia','NFC','Leste',1933,'#004C54','#A5ACAF',['LII','LIX'],'Reggie White, Brian Dawkins, Donovan McNabb','Fez o primeiro jogo da NFL no Brasil, contra os Packers, em São Paulo, em 2024. A torcida tem fama de ser a mais exigente da liga.',['recente','verde','frio','grande','drama']],
+ ['WAS','Washington Commanders','Região de Washington, D.C.','NFC','Leste',1932,'#5A1414','#FFB612',['XVII','XXII','XXVI'],'Darrell Green, John Riggins, o técnico Joe Gibbs','Ganhou três títulos com o técnico Joe Gibbs, cada um com um quarterback diferente. Adotou o nome Commanders em 2022.',['tradicao','vermelho','grande']],
+ ['CHI','Chicago Bears','Chicago, Illinois','NFC','Norte',1920,'#0B162A','#C83803',['XX'],'Walter Payton, Dick Butkus, Mike Singletary','Fundador da NFL. A defesa de 1985 é considerada uma das maiores da história e gravou até uma música, o "Super Bowl Shuffle".',['tradicao','defesa','frio','grande','laranja']],
+ ['DET','Detroit Lions','Detroit, Michigan','NFC','Norte',1930,'#0076B6','#B0B7BC',[],'Barry Sanders, Calvin Johnson','Joga todo ano no Dia de Ação de Graças (Thanksgiving), uma tradição desde 1934. Nunca chegou a um Super Bowl.',['sofredor','cupula','azul','drama']],
+ ['GB','Green Bay Packers','Green Bay, Wisconsin','NFC','Norte',1919,'#203731','#FFB612',['I','II','XXXI','XLV'],'Vince Lombardi (técnico), Brett Favre, Aaron Rodgers','Pertence aos próprios torcedores, que compram ações do clube. Green Bay tem cerca de 100 mil habitantes, mas o troféu do Super Bowl leva o nome do seu técnico mais famoso, Vince Lombardi.',['tradicao','frio','pequena','verde']],
+ ['MIN','Minnesota Vikings','Minneapolis, Minnesota','NFC','Norte',1961,'#4F2683','#FFC62F',[],'Fran Tarkenton, Randy Moss, Adrian Peterson','Chegou a quatro Super Bowls nos anos 1970 e perdeu todos. A torcida faz o "Skol chant", batendo palmas no ritmo de um tambor viking.',['sofredor','cupula','escura','frio','drama']],
+ ['ATL','Atlanta Falcons','Atlanta, Geórgia','NFC','Sul',1966,'#A71930','#000000',[],'Matt Ryan, Deion Sanders, Julio Jones','Perdeu o Super Bowl LI depois de abrir 28 a 3 contra os Patriots, a maior virada da história das finais.',['cupula','vermelho','sofredor','ataque']],
+ ['CAR','Carolina Panthers','Charlotte, Carolina do Norte','NFC','Sul',1995,'#0085CA','#101820',[],'Cam Newton, Luke Kuechly, Julius Peppers','Chegou a dois Super Bowls (2004 e 2016) e perdeu ambos por pouco.',['sol','azul','sofredor']],
+ ['NO','New Orleans Saints','Nova Orleans, Luisiana','NFC','Sul',1967,'#D3BC8D','#101820',['XLIV'],'Drew Brees, Willie Roaf','O título de 2010 foi um símbolo da recuperação da cidade depois do furacão Katrina, em 2005.',['cupula','ataque','escura','drama']],
+ ['TB','Tampa Bay Buccaneers','Tampa, Flórida','NFC','Sul',1976,'#D50A0A','#34302B',['XXXVII','LV'],'Tom Brady, Derrick Brooks, Warren Sapp','Foi o primeiro time a ganhar um Super Bowl no próprio estádio, em 2021, com Tom Brady.',['sol','recente','vermelho']],
+ ['ARI','Arizona Cardinals','Região de Phoenix, Arizona','NFC','Oeste',1898,'#97233F','#FFB612',[],'Larry Fitzgerald, Kurt Warner, Pat Tillman','O clube profissional de futebol americano mais antigo em atividade nos EUA, fundado em Chicago em 1898.',['sol','cupula','sofredor','vermelho']],
+ ['LAR','Los Angeles Rams','Los Angeles, Califórnia','NFC','Oeste',1936,'#003594','#FFA300',['XXXIV','LVI'],'Eric Dickerson, Marshall Faulk, Aaron Donald','Ganhou um título em St. Louis (2000) e outro em Los Angeles (2022), no próprio estádio, o SoFi, um dos mais caros do mundo.',['sol','grande','recente','azul','cupula']],
+ ['SF','San Francisco 49ers','Região de São Francisco, Califórnia','NFC','Oeste',1946,'#AA0000','#B3995D',['XVI','XIX','XXIII','XXIV','XXIX'],'Joe Montana, Jerry Rice, Steve Young','O nome lembra os garimpeiros da corrida do ouro de 1849. Jerry Rice, do time, é considerado o maior recebedor de todos os tempos.',['tradicao','ataque','vermelho','recente','sol']],
+ ['SEA','Seattle Seahawks','Seattle, Washington','NFC','Oeste',1976,'#002244','#69BE28',['XLVIII','LX'],'Steve Largent, Russell Wilson, a defesa "Legion of Boom"','Campeão do Super Bowl LX, em fevereiro de 2026, contra os Patriots. A torcida, chamada de "12th Man" (o 12º jogador), já causou tremores de terra medidos por sismógrafos.',['recente','defesa','verde','azul','drama']]
+];
+const light=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150;};
+const badge=t=>`<span class="badge" style="background:${t[6]};color:${light(t[6])?'#111':'#fff'};border-color:${t[7]}">${t[0]}</span>`;
+const byId=Object.fromEntries(T.map(t=>[t[0].toLowerCase(),t]));
+const DIVS=['Leste','Norte','Sul','Oeste'];
+$('#teamList').innerHTML=['AFC','NFC'].map(c=>`<div class="conf"><h2>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h2><div class="divs">${DIVS.map(d=>`<div class="div"><h3>${c} ${d}</h3><div class="tl">${T.filter(t=>t[3]===c&&t[4]===d).map(t=>`<a href="#time-${t[0].toLowerCase()}">${badge(t)}<span><span class="n">${t[1]}</span><br><span class="c">${t[2]}</span></span><span class="sb" title="Títulos do Super Bowl">${t[8].length}</span></a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+
+function teamPage(t){
+  const [ab,name,city,conf,div,since,c1,c2,sb,leg,fun]=t;
+  const rivals=T.filter(x=>x[3]===conf&&x[4]===div&&x!==t);
+  const ink=light(c1)?'#111':'#fff';
+  $('#teamPage').innerHTML=`
+  <div class="band th" style="background:${c1};color:${ink};border-bottom:8px solid ${c2}"><div class="wrap">${badge(t)}<div><h1>${name}</h1><p>${city} · ${conf} ${div}</p></div></div></div>
+  <div class="band"><div class="wrap">
+    <a class="btn back" href="#times">← Todos os times</a>
+    <div class="tstats">
+      <div class="card"><b>${sb.length}</b>${sb.length===1?'título':'títulos'} do Super Bowl${sb.length?`<div class="rings">${sb.map(s=>`<span>${s}</span>`).join('')}</div>`:''}</div>
+      <div class="card"><b>${since}</b>${ab==='ARI'?'ano de fundação; entrou na NFL em 1920':ab==='CLE'?'ano de fundação; entrou na NFL em 1950':'ano de fundação'}</div>
+      <div class="card"><b>${conf}</b>${conf==='AFC'?'Conferência Americana':'Conferência Nacional'}, divisão ${div}</div>
+    </div>
+    <div class="grid largo">
+      <div class="card"><h3>Por que é especial</h3><p class="flush">${fun}</p></div>
+      <div class="card"><h3>Grandes nomes da história</h3><p class="flush">${leg}</p></div>
+      <div class="card"><h3>Rivais de divisão</h3><div class="tl">${rivals.map(r=>`<a href="#time-${r[0].toLowerCase()}">${badge(r)}<span class="n">${r[1]}</span></a>`).join('')}</div></div>
+    </div>
+    <p class="small mute nota">Ainda em dúvida? <a href="#quiz">Faça o quiz e descubra seu time</a>.</p>
+  </div></div>`;
+  return name;
+}
+
+/* ---------- Quiz ---------- */
+const QZ=[
+ ['Que tipo de história te atrai mais?',[['Time tradicional, cheio de títulos',['tradicao','tradicao']],['Time que está no auge agora',['recente','recente']],['Azarão que ainda busca o primeiro título',['sofredor','sofredor']]]],
+ ['O que mais te empolga em um jogo?',[['Muitos pontos e passes longos',['ataque']],['Uma defesa que esmaga o adversário',['defesa']],['Jogos dramáticos, decididos no último lance',['drama']]]],
+ ['Qual clima de estádio combina com você?',[['Neve, frio e torcida de casaco',['frio']],['Sol e calor',['sol']],['Estádio coberto e moderno',['cupula']]]],
+ ['Que tipo de cidade?',[['Uma metrópole',['grande']],['Uma cidade menor, apaixonada pelo time',['pequena']],['Tanto faz',[]]]],
+ ['Qual cor você vestiria no estádio?',[['Vermelho',['vermelho']],['Azul',['azul']],['Verde',['verde']],['Laranja',['laranja']],['Preto, roxo ou cores escuras',['escura']]]]
+];
+$('#quiz').innerHTML=QZ.map(([q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend><div class="opts">${o.map(([l],j)=>`<label><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}">${l}</label>`).join('')}</div></fieldset>`).join('')+`<div><button type="submit" class="y">Ver meu time</button></div>`;
+$('#quiz').addEventListener('submit',e=>{
+  e.preventDefault();
+  const picks=QZ.map((_,i)=>{const r=$(`input[name=q${i}]:checked`);return r?+r.value:null;});
+  if(picks.includes(null)){$('#qWarn').textContent='Responda todas as perguntas para ver o resultado.';return;}
+  $('#qWarn').textContent='';
+  const w={};picks.forEach((p,i)=>QZ[i][1][p][1].forEach(tag=>w[tag]=(w[tag]||0)+1));
+  const ranked=T.map(t=>[t,t[11].reduce((s,g)=>s+(w[g]||0),0)]).sort((a,b)=>b[1]-a[1]);
+  const [best,...rest]=ranked.slice(0,3).map(r=>r[0]);
+  const ink=light(best[6])?'#111':'#fff';
+  const r=$('#qRes');
+  r.innerHTML=`<div class="top" style="background:${best[6]};color:${ink};border-bottom:6px solid ${best[7]}">${badge(best)}<div><span class="small">Seu time pode ser</span><h2 class="flush">${best[1]}</h2><a class="forte" href="#time-${best[0].toLowerCase()}">Conheça o time</a></div></div>
+  <div class="more">Também combinam com você: ${rest.map(t=>`<a href="#time-${t[0].toLowerCase()}">${t[1]}</a>`).join(' e ')}. <button type="button" id="qAgain">Refazer</button></div>`;
+  r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#qRes').addEventListener('click',e=>{if(e.target.id==='qAgain'){$('#quiz').reset();$('#qRes').classList.remove('on');$('#quiz').scrollIntoView({behavior:'smooth'});}});
+
+/* ---------- Onde assistir ---------- */
+const CH=[
+ ['ESPN','TV por assinatura','Dois jogos todo domingo e todos os jogos de segunda à noite. Nos playoffs, divide seis jogos com o Sportv e também transmite o Super Bowl.'],
+ ['Disney+','Streaming','Reproduz as transmissões da ESPN pela internet.'],
+ ['Sportv','TV por assinatura','Todos os jogos de quinta-feira, os de domingo à noite e um jogo de domingo à tarde. Nos playoffs, divide seis jogos com a ESPN e também transmite o Super Bowl.'],
+ ['Globoplay','Streaming','Reproduz a programação de NFL do Sportv e da GeTV.'],
+ ['GeTV','Gratuito no YouTube',"Um jogo todo domingo à tarde na temporada regular, três jogos dos playoffs e o Super Bowl. É o melhor jeito de começar sem pagar nada.",1],
+ ['Netflix','Streaming','Jogos especiais da temporada, como as partidas de Natal, a da véspera do Thanksgiving e o jogo na Austrália.'],
+ ['NFL Game Pass (na DAZN)','Streaming','Todos os jogos da temporada, ao vivo e gravados. A opção mais completa para quem já é fã.']
+];
+$('#channels').innerHTML=CH.map(([n,k,d,f])=>`<div class="card"><span class="kind">${k}</span>${f?'<span class="free">Grátis</span>':''}<h3 class="canal">${n}</h3><p class="flush">${d}</p></div>`).join('');
+
+/* ---------- Rótulos das tabelas no celular ---------- */
+$$('table.stack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hd[i]||''));});
+
+/* ---------- Navegação por hash ---------- */
+function route(){
+  let h=location.hash.slice(1)||'home', key=h, title;
+  if(h.startsWith('time-')&&byId[h.slice(5)]){key='time';title=teamPage(byId[h.slice(5)]);}
+  else if(!$('#p-'+h)){key=h='home';}
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+key));
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(key==='time'?'times':key)));
+  const cur=$('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  document.title=(title||$('#p-'+key).dataset.t)+' · Rumo à Endzone';
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
