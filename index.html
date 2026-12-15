@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumo à Endzone</title>
-<meta name="claude:search" content="Site em português sobre a NFL para brasileiros que estão começando a acompanhar o futebol americano. Traz um guia para iniciantes com simulador de descidas, posições com diagrama do campo, glossário, regras e penalidades, os 32 times, um quiz para escolher um time e onde assistir no Brasil. Visual grafite e dourado, com o desenho de um gramado verde como numa transmissão esportiva. Também chamado de Rumo à Endzone.">
+<meta name="claude:search" content="Site em português sobre a NFL para brasileiros que estão começando a acompanhar o futebol americano. Traz o placar dos jogos ao vivo e a classificação atualizada automaticamente, um guia para iniciantes com simulador de descidas, posições com diagrama do campo, glossário, regras e penalidades, os 32 times, um quiz para escolher um time e onde assistir no Brasil. Visual grafite e dourado, com o desenho de um gramado verde como numa transmissão esportiva. Também chamado de Rumo à Endzone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,8 @@
   </a>
   <nav id="nav" aria-label="Seções do site">
     <a href="#home">Início</a>
+    <a href="#placar">Placar</a>
+    <a href="#classificacao">Classificação</a>
     <a href="#comece">Comece por aqui</a>
     <a href="#posicoes">Posições</a>
     <a href="#regras">Regras</a>
@@ -62,6 +64,13 @@
   </div></div>
   <div class="champ"><div class="wrap"><b>Atual campeão: Seattle Seahawks</b><span>Venceram o Super Bowl LX por 29 a 13 sobre o New England Patriots, em fevereiro de 2026. É o segundo título da equipe.</span><a href="#time-sea">Conheça o time</a></div></div>
 
+  <div class="band rodada" id="homeGames" hidden><div class="wrap">
+    <h2 id="hgTit">Jogos da semana</h2>
+    <p class="upd small mute" id="hgUpd"></p>
+    <div class="games" id="hgList"></div>
+    <div class="acts-c"><a class="btn y" href="#placar">Ver o placar completo</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
+  </div></div>
+
   <div class="band"><div class="wrap">
     <h2>Quatro passos para entender um jogo</h2>
     <p class="mute">Siga nesta ordem. Em meia hora você já acompanha uma partida inteira.</p>
@@ -80,6 +89,56 @@
       <div class="fact"><b>17</b>jogos de temporada regular por time, ao longo de 18 semanas, de setembro a janeiro.</div>
       <div class="fact"><b>14</b>times vão aos playoffs, sete por conferência, que terminam no Super Bowl em fevereiro.</div>
       <div class="fact"><b>11</b>jogadores de cada lado em campo. O elenco completo de um time passa de 50.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ PLACAR (Fase 3: dados ao vivo) ============ -->
+
+<section class="page" id="p-placar" data-t="Placar">
+  <div class="band"><div class="wrap">
+    <h1>Placar da rodada</h1>
+    <p class="mute">Os jogos da semana, no horário de Brasília. Durante as partidas a página se atualiza sozinha, sem precisar recarregar.</p>
+    <div class="ctrl">
+      <button type="button" id="wkPrev" aria-label="Semana anterior">←</button>
+      <label class="sr" for="wkSel">Escolher a semana</label>
+      <select id="wkSel" disabled><option>Carregando…</option></select>
+      <button type="button" id="wkNext" aria-label="Próxima semana">→</button>
+    </div>
+    <div class="ctrl"><label class="small" for="favPz">Destacar meu time</label><select id="favPz" class="favSel"></select></div>
+    <p class="upd small mute" id="pzUpd"></p>
+    <div class="games" id="games"><p class="vazio">Carregando os jogos…</p></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Como ler o placar</h2>
+    <div class="grid largo">
+      <div class="card"><h3>Os números ao lado do time</h3><p class="flush">São a campanha na temporada: <b>8-4</b> quer dizer 8 vitórias e 4 derrotas. Se aparecer um terceiro número, são empates.</p></div>
+      <div class="card"><h3>A faixa escura do jogo ao vivo</h3><p class="flush">Mostra a descida do jeito que a TV mostra (<b>3rd &amp; 4</b>) e a tradução logo abaixo. A <span class="bola" aria-hidden="true"></span> bolinha marrom indica quem está com a bola. Reveja a <a href="#comece">lição sobre descidas</a>.</p></div>
+      <div class="card"><h3>Onde assistir</h3><p class="flush">O placar não mostra os canais brasileiros, que mudam a cada jogo. Veja a página <a href="#assistir">Onde assistir</a> para saber quem transmite cada faixa de horário.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CLASSIFICAÇÃO (Fase 3: dados ao vivo) ============ -->
+
+<section class="page" id="p-classificacao" data-t="Classificação">
+  <div class="band"><div class="wrap">
+    <h1>Classificação da temporada</h1>
+    <p class="mute">Atualizada automaticamente depois de cada jogo. Veja por divisão ou acompanhe a corrida pelas sete vagas de cada conferência nos playoffs.</p>
+    <div class="ff" id="stView" role="group" aria-label="Forma de ver a classificação">
+      <button aria-pressed="true" data-v="div">Por divisão</button><button aria-pressed="false" data-v="conf">Corrida aos playoffs</button>
+    </div>
+    <div class="ctrl"><label class="small" for="favSt">Destacar meu time</label><select id="favSt" class="favSel"></select></div>
+    <p class="upd small mute" id="stUpd"></p>
+    <div id="standings"><p class="vazio">Carregando a classificação…</p></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Como ler a tabela</h2>
+    <div class="grid largo">
+      <div class="card"><h3>V, D, E e %</h3><p class="flush"><b>V</b> é vitória, <b>D</b> é derrota e <b>E</b> é empate. O <b>%</b> é o aproveitamento: a parte dos jogos que o time venceu (o empate conta como meia vitória).</p></div>
+      <div class="card"><h3>Por que não tem pontos?</h3><p class="flush">Diferente do Brasileirão, a NFL não soma pontos por vitória. A ordem é pelo aproveitamento e, no empate, por critérios como o confronto direto. O <b>saldo</b> é a diferença entre pontos marcados e sofridos nos jogos.</p></div>
+      <div class="card"><h3>Quem vai aos playoffs</h3><p class="flush">Em cada conferência vão sete times: os quatro campeões de divisão (posições 1 a 4) e os três melhores entre os demais, os <i>wild cards</i> (5 a 7). Só o 1º colocado folga na primeira rodada.</p></div>
+      <div class="card"><h3>Os selos</h3><p class="flush"><span class="chip ok">Classificado</span> já garantiu vaga. <span class="chip ouro">Campeão da divisão</span> e <span class="chip ouro">1º da conferência</span> mostram conquistas já garantidas. <span class="chip fora">Eliminado</span> não tem mais chance de playoffs.</p></div>
     </div>
   </div></div>
 </section>
@@ -271,7 +330,8 @@
     <h1>Feito para o fã brasileiro que está começando</h1>
     <img class="logo-sobre" src="img/logo.png" alt="Logo do Rumo à Endzone: uma bola de futebol americano dourada com as letras RE">
     <p>O <b>Rumo à Endzone</b> nasceu de uma ideia simples: a NFL cresce rápido no Brasil, mas quase todo conteúdo parte do princípio de que você já entende o jogo. Aqui é o contrário. Explicamos do zero, em português, com comparações com o futebol que a gente conhece desde criança.</p>
-    <p>O site está sendo construído em etapas. Agora você encontra o guia para iniciantes, as posições, as regras, o glossário, os 32 times, o quiz e onde assistir. Em breve chegam o calendário da temporada, uma página sobre o Super Bowl, a NFL no Brasil, notícias e a classificação atualizada.</p>
+    <p>O site está sendo construído em etapas. Agora você encontra o placar dos jogos ao vivo, a classificação atualizada, o guia para iniciantes, as posições, as regras, o glossário, os 32 times, o quiz e onde assistir. Em breve chegam o calendário da temporada, uma página sobre o Super Bowl, a NFL no Brasil e notícias.</p>
+    <p>O placar e a classificação usam os dados públicos de resultados da ESPN e se atualizam automaticamente. Os horários são sempre os de Brasília.</p>
     <div class="card estreito"><h3>Aviso</h3><p class="flush">Este é um site independente, feito por fãs, sem ligação com a NFL ou com os times. Nomes de times e competições pertencem aos seus donos.</p></div>
   </div></div>
 </section>
@@ -280,7 +340,7 @@
 
 <footer class="band"><div class="wrap">
   <div class="rodape-marca"><img src="img/logo-marca.png" alt=""><div><b class="marca">Rumo à Endzone</b><br><span class="small">A NFL explicada em português. Site independente, sem ligação oficial com a liga.</span></div></div>
-  <nav aria-label="Rodapé"><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
+  <nav aria-label="Rodapé"><a href="#placar">Placar</a><a href="#classificacao">Classificação</a><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
 </div></footer>
 
 <script>
@@ -505,6 +565,7 @@ function teamPage(t){
       <div class="card"><b>${sb.length}</b>${sb.length===1?'título':'títulos'} do Super Bowl${sb.length?`<div class="rings">${sb.map(s=>`<span>${s}</span>`).join('')}</div>`:''}</div>
       <div class="card"><b>${since}</b>${ab==='ARI'?'ano de fundação; entrou na NFL em 1920':ab==='CLE'?'ano de fundação; entrou na NFL em 1950':'ano de fundação'}</div>
       <div class="card"><b>${conf}</b>${conf==='AFC'?'Conferência Americana':'Conferência Nacional'}, divisão ${div}</div>
+      <div class="card temporada" id="tmSeason" data-ab="${ab}" hidden></div>
     </div>
     <div class="grid largo">
       <div class="card"><h3>Por que é especial</h3><p class="flush">${fun}</p></div>
@@ -513,6 +574,7 @@ function teamPage(t){
     </div>
     <p class="small mute nota">Ainda em dúvida? <a href="#quiz">Faça o quiz e descubra seu time</a>.</p>
   </div></div>`;
+  teamSeason(ab);
   return name;
 }
 
@@ -553,6 +615,318 @@ const CH=[
 ];
 $('#channels').innerHTML=CH.map(([n,k,d,f])=>`<div class="card"><span class="kind">${k}</span>${f?'<span class="free">Grátis</span>':''}<h3 class="canal">${n}</h3><p class="flush">${d}</p></div>`).join('');
 
+/* =====================================================================
+   FASE 3 · DADOS AO VIVO (placar e classificação)
+   Fonte: dados públicos de resultados da ESPN, buscados pelo navegador
+   do visitante (não precisa de servidor nem de chave).
+   ===================================================================== */
+const API='https://site.api.espn.com/apis';
+const URL_PLACAR=API+'/site/v2/sports/football/nfl/scoreboard';
+const URL_TABELA=API+'/v2/sports/football/nfl/standings';
+const SIGLA_ESPN={WSH:'WAS'};              // siglas da ESPN que diferem das nossas
+const sigla=a=>SIGLA_ESPN[a]||a;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* Datas sempre no horário de Brasília */
+const TZ='America/Sao_Paulo';
+const fmt=o=>new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,...o});
+const fHora=fmt({hour:'2-digit',minute:'2-digit'}), fDia=fmt({weekday:'long',day:'numeric',month:'long'}),
+      fCurto=fmt({weekday:'short',day:'2-digit',month:'2-digit'}), fDM=fmt({day:'2-digit',month:'2-digit'});
+const hora=d=>fHora.format(d).replace(':','h');
+const curto=d=>cap(fCurto.format(d).replace('.',''));
+
+/* Busca com cache curto, para várias partes do site usarem o mesmo dado */
+const CACHE={};
+async function carregar(url,idade){
+  const c=CACHE[url];
+  if(c&&Date.now()-c.t<idade)return c.d;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  CACHE[url]={t:Date.now(),d};
+  return d;
+}
+
+/* ---------- Meu time (guardado no navegador do visitante) ---------- */
+let MEU='';
+try{MEU=localStorage.getItem('rae-meu-time')||'';}catch(e){}
+$$('.favSel').forEach(s=>{s.innerHTML='<option value="">Nenhum</option>'+[...T].sort((a,b)=>a[1].localeCompare(b[1])).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');s.value=MEU;});
+document.addEventListener('change',e=>{
+  if(!e.target.classList.contains('favSel'))return;
+  MEU=e.target.value;
+  try{MEU?localStorage.setItem('rae-meu-time',MEU):localStorage.removeItem('rae-meu-time');}catch(err){}
+  $$('.favSel').forEach(s=>s.value=MEU);
+  atualizar();
+});
+
+/* Time pela sigla; times fora da nossa lista (ex.: "a definir" nos playoffs) ganham um selo cinza */
+function timeDe(ab,nome){
+  return byId[ab.toLowerCase()]||[ab||'?',nome||'A definir','','','',0,'#6b6b6b','#9a9a9a',[],'','',[]];
+}
+const apelido=t=>t[1].split(' ').pop();   // "Kansas City Chiefs" -> "Chiefs"
+
+/* ---------- Placar: leitura dos dados ---------- */
+function lerJogo(ev){
+  const c=ev.competitions[0], st=c.status||ev.status, ty=st.type||{};
+  const lado=x=>({
+    id:x.team.id, ab:sigla(x.team.abbreviation), nome:x.team.displayName,
+    pts:x.score, venceu:x.winner,
+    camp:((x.records||[]).find(r=>r.type==='total'||r.name==='overall')||{}).summary||''
+  });
+  const fora=c.competitors.find(x=>x.homeAway==='away'), casa=c.competitors.find(x=>x.homeAway==='home');
+  return {
+    id:ev.id, data:new Date(ev.date), estado:ty.state, nomeSt:ty.name||'', det:ty.detail||'',
+    per:st.period||0, rel:st.displayClock||'', fora:lado(fora), casa:lado(casa),
+    sit:c.situation||null, local:[c.venue?.fullName,c.venue?.address?.city].filter(Boolean).join(', '),
+    neutro:!!c.neutralSite
+  };
+}
+const ORD=['','1º','2º','3º','4º'];
+function statusJogo(g){
+  const n=g.nomeSt;
+  if(/POSTPONED/.test(n))return 'Adiado';
+  if(/CANCEL/.test(n))return 'Cancelado';
+  if(g.estado==='pre')return `${curto(g.data)} · ${hora(g.data)}`;
+  if(g.estado==='in'){
+    if(/HALFTIME/.test(n))return 'Intervalo';
+    if(/END_PERIOD/.test(n))return g.per>4?'Fim da prorrogação':`Fim do ${ORD[g.per]} quarto`;
+    if(/DELAY/.test(n))return 'Jogo paralisado';
+    return `${g.per>4?'Prorrogação':ORD[g.per]+' quarto'} · ${g.rel}`;
+  }
+  const ot=g.per>4||/OT/.test(g.det);
+  if(g.fora.pts===g.casa.pts)return ot?'Empate na prorrogação':'Empate';
+  return ot?'Final na prorrogação':'Final';
+}
+/* Descida e distância: mostra como na TV e traduz */
+function situacao(g){
+  const s=g.sit;
+  if(g.estado!=='in'||!s||!(s.down>0))return '';
+  const tv=s.shortDownDistanceText||`${s.down} & ${s.distance}`;
+  const golo=s.yardsToEndzone!=null&&s.distance>=s.yardsToEndzone;
+  let pt=`${s.down}ª descida, `+(golo?`${s.yardsToEndzone} ${s.yardsToEndzone===1?'jarda':'jardas'} até a end zone`:`${s.distance===1?'falta 1 jarda':'faltam '+s.distance+' jardas'}`);
+  const m=/^([A-Z]+)\s+(\d+)$/.exec(s.possessionText||'');
+  if(m)pt+=m[2]==='50'?' · bola no meio do campo':` · bola na jarda ${m[2]} do ${sigla(m[1])}`;
+  return `<div class="gsit"><b>${esc(tv)}</b><span>${esc(pt)}</span>${s.isRedZone?'<a class="chip rz" href="#glossario">Red zone</a>':''}</div>`;
+}
+
+/* ---------- Placar: desenho ---------- */
+function linhaTime(g,x,casa){
+  const t=timeDe(x.ab,x.nome), mostra=g.estado!=='pre'&&!/POSTPONED|CANCEL/.test(g.nomeSt);
+  const comBola=g.estado==='in'&&g.sit&&g.sit.possession===x.id;
+  const perdeu=g.estado==='post'&&mostra&&x.venceu===false;
+  const tag=byId[t[0].toLowerCase()]?'a':'span';
+  return `<${tag} class="gt${perdeu?' perdeu':''}${x.venceu?' venceu':''}"${tag==='a'?` href="#time-${t[0].toLowerCase()}"`:''}>
+    ${badge(t)}<span class="gn"><span class="nm"><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span></span>
+    <span class="small mute">${esc(x.camp)}${casa?(g.neutro?' · campo neutro':' · em casa'):''}</span></span>
+    <span class="pl">${comBola?'<span class="bola" title="Com a bola"></span><span class="sr">com a bola</span>':''}${mostra?esc(x.pts):''}</span></${tag}>`;
+}
+function cartaoJogo(g){
+  const vivo=g.estado==='in', meu=MEU&&(g.fora.ab===MEU||g.casa.ab===MEU);
+  return `<article class="game ${vivo?'vivo':g.estado==='post'?'fim':'pre'}${meu?' meu':''}">
+    <div class="gs">${vivo?'<span class="aovivo">Ao vivo</span>':''}<span>${statusJogo(g)}</span></div>
+    ${linhaTime(g,g.fora,false)}${linhaTime(g,g.casa,true)}
+    ${situacao(g)}
+    ${g.local?`<div class="gl small mute">${esc(g.local)}</div>`:''}
+  </article>`;
+}
+
+/* Semanas: monta o seletor a partir do calendário da temporada */
+const NOME_SEMANA={'Wild Card':'Playoffs · Wild Card','Divisional Round':'Playoffs · Rodada divisional','Conference Championships':'Playoffs · Finais de conferência','Super Bowl':'Super Bowl'};
+function semanas(d){
+  const cal=(d.leagues?.[0]?.calendar)||[], out=[];
+  cal.filter(c=>c.value==='2'||c.value==='3').forEach(c=>(c.entries||[]).forEach(e=>{
+    if(/pro bowl/i.test(e.label))return;
+    const nome=/^Week (\d+)/.test(e.label)?'Semana '+e.label.slice(5):(NOME_SEMANA[e.label]||e.label);
+    const ini=new Date(e.startDate), fim=new Date(new Date(e.endDate)-1);
+    const datas=isNaN(ini)||isNaN(fim)?'':` (${fDM.format(ini)} a ${fDM.format(fim)})`;
+    out.push({v:c.value+'-'+e.value,tipo:c.value,sem:e.value,nome:nome+datas});
+  }));
+  return out;
+}
+
+const PZ={sel:null,semanas:[],ano:null,jogos:[]};   // sel = semana escolhida (null = semana atual)
+async function dadosPlacar(sel){
+  const url=sel?`${URL_PLACAR}?seasontype=${sel.tipo}&week=${sel.sem}&dates=${sel.ano}`:URL_PLACAR;
+  const d=await carregar(url,20e3);
+  return {d,jogos:(d.events||[]).map(lerJogo).sort((a,b)=>a.data-b.data)};
+}
+function horaAtualizacao(el,erro,temDados){
+  el.textContent=erro
+    ?(temDados?'Não foi possível atualizar agora. Tentaremos de novo em instantes.':'')
+    :`Atualizado às ${hora(new Date())}`+(PZ.jogos.some(g=>g.estado==='in')?' · ao vivo, atualiza a cada 30 segundos':'');
+}
+function erroCaixa(msg){
+  return `<div class="card erro" role="status"><h3>${msg}</h3><p>Pode ser uma instabilidade na conexão ou na fonte dos dados. Enquanto isso, o resto do site funciona normalmente.</p><button type="button" class="y" data-retry>Tentar de novo</button></div>`;
+}
+
+async function placar(){
+  let r;
+  try{r=await dadosPlacar(PZ.sel);}
+  catch(e){
+    if(!PZ.jogos.length)$('#games').innerHTML=erroCaixa('Não conseguimos carregar os jogos agora');
+    horaAtualizacao($('#pzUpd'),true,PZ.jogos.length>0);return;
+  }
+  const {d,jogos}=r;
+  PZ.jogos=jogos;
+  if(!PZ.semanas.length||!PZ.sel){PZ.semanas=semanas(d);PZ.ano=d.season?.year;}
+  const atual=PZ.sel?PZ.sel.tipo+'-'+PZ.sel.sem:(d.season?.type+'-'+d.week?.number);
+  const s=$('#wkSel');
+  s.innerHTML=PZ.semanas.map(w=>`<option value="${w.v}">${w.nome}</option>`).join('')||'<option>Semana atual</option>';
+  s.value=atual;s.disabled=!PZ.semanas.length;
+  const i=PZ.semanas.findIndex(w=>w.v===atual);
+  $('#wkPrev').disabled=i<=0;$('#wkNext').disabled=i<0||i>=PZ.semanas.length-1;
+  if(!jogos.length){$('#games').innerHTML='<p class="vazio">Não há jogos nesta semana.</p>';}
+  else{
+    const dias=[];
+    jogos.forEach(g=>{const k=fDia.format(g.data);let dd=dias.find(x=>x.k===k);if(!dd)dias.push(dd={k,j:[]});dd.j.push(g);});
+    const vivos=jogos.filter(g=>g.estado==='in').length;
+    $('#games').innerHTML=(vivos?`<p class="resumo"><span class="aovivo">Ao vivo</span> ${vivos} ${vivos===1?'jogo acontecendo':'jogos acontecendo'} agora</p>`:'')
+      +dias.map(dd=>`<h3 class="dia">${cap(dd.k)}</h3>${dd.j.map(cartaoJogo).join('')}`).join('');
+  }
+  horaAtualizacao($('#pzUpd'),false);
+}
+function irSemana(v){
+  const w=PZ.semanas.find(x=>x.v===v);if(!w)return;
+  PZ.sel={tipo:w.tipo,sem:w.sem,ano:PZ.ano};
+  $('#games').innerHTML='<p class="vazio">Carregando os jogos…</p>';
+  atualizar();
+}
+$('#wkSel').addEventListener('change',e=>irSemana(e.target.value));
+$('#wkPrev').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>0)irSemana(PZ.semanas[i-1].v);});
+$('#wkNext').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>=0&&i<PZ.semanas.length-1)irSemana(PZ.semanas[i+1].v);});
+
+/* ---------- Home: faixa com os jogos da semana ---------- */
+async function faixaHome(){
+  let jogos;
+  try{({jogos}=await dadosPlacar(null));}catch(e){$('#homeGames').hidden=true;return;}
+  if(!jogos.length){$('#homeGames').hidden=true;return;}
+  const vivos=jogos.filter(g=>g.estado==='in'),
+        prox=jogos.filter(g=>g.estado==='pre'),
+        fins=jogos.filter(g=>g.estado==='post').reverse();
+  let lista=[...vivos,...prox,...fins];
+  const meu=lista.find(g=>MEU&&(g.fora.ab===MEU||g.casa.ab===MEU));
+  if(meu)lista=[meu,...lista.filter(g=>g!==meu)];
+  $('#hgTit').textContent=vivos.length?'Ao vivo agora':prox.length?'Próximos jogos':'Últimos resultados';
+  $('#hgList').innerHTML=lista.slice(0,4).map(cartaoJogo).join('');
+  $('#hgUpd').textContent=`Atualizado às ${hora(new Date())}`+(vivos.length?' · atualiza sozinho durante os jogos':'');
+  $('#homeGames').hidden=false;
+}
+
+/* ---------- Classificação: leitura dos dados ---------- */
+const SELO={x:['Classificado','ok'],y:['Classificado','ok'],z:['Campeão da divisão','ouro'],'*':['1º da conferência','ouro'],e:['Eliminado','fora']};
+function lerTabela(d){
+  const linhas=[];let ano='';
+  (d.children||[]).forEach(conf=>{
+    ano=ano||conf.standings?.seasonDisplayName||'';
+    (conf.standings?.entries||[]).forEach(e=>{
+      const s={};(e.stats||[]).forEach(x=>{if(x.name)s[x.name]=x;});
+      const v=n=>s[n]?.value, dv=n=>s[n]?.displayValue;
+      const t=timeDe(sigla(e.team.abbreviation),e.team.displayName);
+      linhas.push({t,ab:t[0],conf:t[3]||conf.abbreviation,div:t[4],
+        v:v('wins')||0,d:v('losses')||0,e:v('ties')||0,pct:v('winPercent')||0,
+        pf:v('pointsFor')||0,pc:v('pointsAgainst')||0,saldo:v('pointDifferential')??v('differential')??0,
+        seq:dv('streak')||'',seed:v('playoffSeed')||99,selo:(dv('clincher')||'').toLowerCase(),divRec:dv('divisionRecord')||''});
+    });
+  });
+  linhas.sort((a,b)=>a.seed-b.seed||b.pct-a.pct||a.t[1].localeCompare(b.t[1]));
+  return {linhas,ano};
+}
+async function dadosTabela(){return lerTabela(await carregar(URL_TABELA,5*60e3));}
+const campanha=r=>`${r.v}-${r.d}${r.e?'-'+r.e:''}`;
+const pctTxt=p=>(p*100).toFixed(1).replace('.',',')+'%';
+const seqTxt=s=>{const m=/^([WLT])(\d+)$/.exec(s);if(!m)return'';return `<span title="${m[2]} ${m[1]==='W'?(m[2]==='1'?'vitória':'vitórias'):m[1]==='L'?(m[2]==='1'?'derrota':'derrotas'):(m[2]==='1'?'empate':'empates')} seguidas">${{W:'V',L:'D',T:'E'}[m[1]]}${m[2]}</span>`;};
+const seloHtml=r=>SELO[r.selo]?`<span class="chip ${SELO[r.selo][1]}">${SELO[r.selo][0]}</span>`:'';
+
+/* ---------- Classificação: desenho ---------- */
+let VISAO='div';
+function linhaTabela(r,pos,vaga){
+  const t=r.t, link=byId[t[0].toLowerCase()];
+  return `<tr class="${MEU===r.ab?'meu':''}">
+    <td class="num">${pos}</td>
+    <td class="tm">${link?`<a href="#time-${t[0].toLowerCase()}">`:'<span>'}${badge(t)}<span><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span>${vaga?`<span class="vg small mute">${vaga}</span>`:''}${seloHtml(r)}</span>${link?'</a>':'</span>'}</td>
+    <td class="num">${r.v}</td><td class="num">${r.d}</td><td class="num">${r.e}</td>
+    <td class="num forte">${pctTxt(r.pct)}</td>
+    <td class="num opt">${r.pf}</td><td class="num opt">${r.pc}</td>
+    <td class="num">${r.saldo>0?'+':''}${r.saldo}</td>
+    <td class="num opt">${seqTxt(r.seq)}</td>
+  </tr>`;
+}
+const CAB=`<thead><tr><th class="num" scope="col"><abbr title="Posição">#</abbr></th><th scope="col">Time</th><th class="num" scope="col"><abbr title="Vitórias">V</abbr></th><th class="num" scope="col"><abbr title="Derrotas">D</abbr></th><th class="num" scope="col"><abbr title="Empates">E</abbr></th><th class="num" scope="col"><abbr title="Aproveitamento">%</abbr></th><th class="num opt" scope="col"><abbr title="Pontos marcados">PM</abbr></th><th class="num opt" scope="col"><abbr title="Pontos sofridos">PS</abbr></th><th class="num" scope="col">Saldo</th><th class="num opt" scope="col"><abbr title="Sequência atual">Seq.</abbr></th></tr></thead>`;
+function tabelaDivisoes(L){
+  return ['AFC','NFC'].map(c=>`<div class="conf"><h2>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h2><div class="stgrid">${
+    DIVS.map(dv=>{const rs=L.filter(r=>r.conf===c&&r.div===dv);
+      return `<div class="tbl"><table class="stt"><caption>${c} ${dv}</caption>${CAB}<tbody>${rs.map((r,i)=>linhaTabela(r,i+1)).join('')}</tbody></table></div>`;}).join('')
+  }</div></div>`).join('');
+}
+function tabelaPlayoffs(L){
+  return `<div class="stgrid dupla">${['AFC','NFC'].map(c=>{
+    const rs=L.filter(r=>r.conf===c);
+    return `<div class="tbl"><table class="stt"><caption>${c} · corrida aos playoffs</caption>${CAB}<tbody>${rs.map((r,i)=>{
+      const pos=i+1, vaga=pos===1?'Folga na 1ª rodada':pos<=4?'Líder de divisão':pos<=7?'Wild card':'';
+      return (pos===8?`<tr class="corte"><td colspan="10">Linha de corte: daqui para baixo, fora dos playoffs por enquanto</td></tr>`:'')+linhaTabela(r,pos,vaga);
+    }).join('')}</tbody></table></div>`;}).join('')}</div>`;
+}
+let TAB=null;
+async function classificacao(){
+  try{TAB=await dadosTabela();}
+  catch(e){
+    if(!TAB)$('#standings').innerHTML=erroCaixa('Não conseguimos carregar a classificação agora');
+    $('#stUpd').textContent=TAB?'Não foi possível atualizar agora. Tentaremos de novo em instantes.':'';
+    return;
+  }
+  $('#standings').innerHTML=(TAB.ano?`<p class="temp small mute">Temporada ${esc(TAB.ano)}</p>`:'')+(VISAO==='div'?tabelaDivisoes(TAB.linhas):tabelaPlayoffs(TAB.linhas));
+  $('#stUpd').textContent=`Atualizada às ${hora(new Date())}`;
+}
+$('#stView').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  VISAO=b.dataset.v;$$('#stView button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  classificacao();
+});
+
+/* ---------- Página do time: campanha atual e jogo da semana ---------- */
+async function teamSeason(ab){
+  let tab,jogos=[];
+  try{tab=await dadosTabela();}catch(e){return;}
+  try{({jogos}=await dadosPlacar(null));}catch(e){}
+  const el=$('#tmSeason');
+  if(!el||el.dataset.ab!==ab)return;   // o visitante já mudou de página
+  const r=tab.linhas.find(x=>x.ab===ab);if(!r)return;
+  const pos=tab.linhas.filter(x=>x.conf===r.conf&&x.div===r.div).indexOf(r)+1;
+  const g=jogos.find(j=>j.fora.ab===ab||j.casa.ab===ab);
+  let jogo='';
+  if(g){
+    const eu=g.fora.ab===ab?g.fora:g.casa, ele=g.fora.ab===ab?g.casa:g.fora, adv=timeDe(ele.ab,ele.nome)[1];
+    const placar=`${eu.pts} a ${ele.pts}`;
+    jogo=g.estado==='pre'?`Próximo jogo: contra o ${esc(adv)}, ${curto(g.data).toLowerCase()} às ${hora(g.data)}.`
+      :g.estado==='in'?`<span class="aovivo">Ao vivo</span> contra o ${esc(adv)}: ${placar}.`
+      :`Último jogo: ${eu.venceu?'vitória':ele.venceu?'derrota':'empate'} por ${placar} contra o ${esc(adv)}.`;
+    jogo=`<p class="small flush jogo">${jogo} <a href="#placar">Ver o placar</a></p>`;
+  }
+  el.innerHTML=`<b>${campanha(r)}</b>campanha na temporada ${esc(tab.ano)} · ${pos}º na ${r.conf} ${r.div}${seloHtml(r)?'<br>'+seloHtml(r):''}${jogo}<a class="small" href="#classificacao">Ver a classificação</a>`;
+  el.hidden=false;
+}
+
+/* ---------- Atualização automática ---------- */
+let RELOGIO=null, PAGINA='home';
+function intervalo(){
+  if(PAGINA==='classificacao')return 5*60e3;
+  const js=PZ.jogos, agora=Date.now();
+  if(js.some(g=>g.estado==='in'))return 30e3;
+  if(js.some(g=>g.estado==='pre'&&g.data-agora<20*60e3&&agora-g.data<3*3600e3))return 60e3;   // jogo prestes a começar
+  return 5*60e3;
+}
+async function atualizar(){
+  clearTimeout(RELOGIO);
+  if(PAGINA==='placar')await placar();
+  else if(PAGINA==='home'){await faixaHome();PZ.jogos=CACHE[URL_PLACAR]?(CACHE[URL_PLACAR].d.events||[]).map(lerJogo):[];}
+  else if(PAGINA==='classificacao')await classificacao();
+  else return;
+  if(!document.hidden)RELOGIO=setTimeout(atualizar,intervalo());
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(RELOGIO);else atualizar();});
+document.addEventListener('click',e=>{if(e.target.closest('[data-retry]')){e.target.closest('.card').outerHTML='<p class="vazio">Carregando…</p>';atualizar();}});
+
 /* ---------- Rótulos das tabelas no celular ---------- */
 $$('table.stack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hd[i]||''));});
 
@@ -566,6 +940,7 @@ function route(){
   const cur=$('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
   document.title=(title||$('#p-'+key).dataset.t)+' · Rumo à Endzone';
   if(key==='home')fitLabels();
+  PAGINA=key;atualizar();
   window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}});
