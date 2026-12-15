@@ -26,12 +26,14 @@ O site foi inspirado em grandes portais de cobertura da NFL, como ESPN, NFL.com,
 
 ## ✨ Funcionalidades
 
-- **Início:** apresentação do site e atalhos para as principais seções.
+- **Início:** apresentação do site, atalhos e uma faixa com os jogos da semana (ao vivo, próximos ou últimos resultados).
+- **Placar:** jogos de cada semana com status em português, horário de Brasília, posse de bola e descida traduzida. Atualiza sozinho a cada 30 segundos durante os jogos.
+- **Classificação:** tabelas por divisão e a corrida aos playoffs por conferência (seeds 1 a 7), com selos de classificado/eliminado.
 - **Comece por aqui:** 7 lições introdutórias e um simulador de descidas (downs).
 - **Posições:** diagrama de campo clicável com a função de cada jogador.
 - **Regras e penalidades:** o essencial para entender o que acontece em campo.
 - **Glossário:** cerca de 47 termos do futebol americano, com busca.
-- **Times:** os 32 times da liga, cada um com sua própria página e lendas históricas.
+- **Times:** os 32 times da liga, cada um com sua própria página, lendas históricas e a campanha atual na temporada.
 - **Quiz "Escolha seu time":** descubra qual franquia combina com você.
 - **Onde assistir:** opções de transmissão no Brasil na temporada 2026/27, com horários de Brasília.
 - **Sobre:** informações sobre o projeto.
@@ -39,7 +41,11 @@ O site foi inspirado em grandes portais de cobertura da NFL, como ESPN, NFL.com,
 ## 🗺️ Próximos passos
 
 - **Fase 2:** calendário da temporada, página do Super Bowl, NFL no Brasil e seção de notícias/blog.
-- **Fase 3:** classificação e resultados atualizados automaticamente (via fonte de dados/API).
+- ~~**Fase 3:** classificação e resultados atualizados automaticamente~~ (concluída em dezembro de 2026).
+
+## 📡 Dados ao vivo
+
+O placar e a classificação usam os dados públicos de resultados da ESPN (`site.api.espn.com`), buscados direto pelo navegador do visitante. Não há servidor nem chave de acesso. Esses dados não são uma API oficial com garantia: se a ESPN mudar o formato, as páginas mostram um aviso e o resto do site continua funcionando.
 
 ## 🛠️ Tecnologias
 
@@ -52,7 +58,7 @@ O site foi inspirado em grandes portais de cobertura da NFL, como ESPN, NFL.com,
 
 ```
 rumo_a_endzone/
-├── index.html        # Estrutura das páginas e script (times, glossário, quiz, simulador, navegação)
+├── index.html        # Estrutura das páginas e script (times, glossário, quiz, simulador, placar, classificação, navegação)
 ├── css/
 │   └── style.css     # Estilização do site, organizada por seções
 └── img/
