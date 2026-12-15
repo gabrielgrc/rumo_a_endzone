@@ -808,6 +808,12 @@ async function faixaHome(){
   const meu=lista.find(g=>MEU&&(g.fora.ab===MEU||g.casa.ab===MEU));
   if(meu)lista=[meu,...lista.filter(g=>g!==meu)];
   $('#hgTit').textContent=vivos.length?'Ao vivo agora':prox.length?'Próximos jogos':'Últimos resultados';
+  /* Com jogo ao vivo, a faixa vira a primeira coisa da Home (acima da apresentação);
+     sem jogo ao vivo, volta para baixo da faixa do campeão */
+  const faixa=$('#homeGames'), home=$('#p-home');
+  if(vivos.length){if(home.firstElementChild!==faixa)home.prepend(faixa);}
+  else if(faixa.previousElementSibling!==$('#p-home .champ'))$('#p-home .champ').after(faixa);
+  faixa.classList.toggle('topo',vivos.length>0);
   $('#hgList').innerHTML=lista.slice(0,4).map(cartaoJogo).join('');
   $('#hgUpd').textContent=`Atualizado às ${hora(new Date())}`+(vivos.length?' · atualiza sozinho durante os jogos':'');
   $('#homeGames').hidden=false;
