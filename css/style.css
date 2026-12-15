@@ -1658,3 +1658,8 @@ a.gt:hover {
     font-size: 12px;
   }
 }
+
+/* Faixa "Ao vivo agora" no topo da Home, durante os jogos */
+.rodada.topo {
+  border-bottom: 4px solid var(--red);
+}
