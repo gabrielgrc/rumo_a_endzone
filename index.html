@@ -54,9 +54,9 @@
       <line x1="450" y1="0" x2="450" y2="520" stroke="var(--acc)" stroke-width="7"/>
       <g transform="translate(350 300)"><ellipse rx="24" ry="14" fill="#000" opacity=".25" transform="translate(5 8)"/><ellipse rx="24" ry="14" fill="#8a4b22"/><path d="M-10 0h20M-6-4v8M-2-4v8M2-4v8M6-4v8" stroke="#fff" stroke-width="2"/></g>
       <g font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="22">
-        <rect x="190" y="36" width="150" height="58" rx="8" fill="var(--blue)"/><text x="265" y="60" fill="#fff" text-anchor="middle">linha de</text><text x="265" y="84" fill="#fff" text-anchor="middle">scrimmage</text>
-        <rect x="460" y="36" width="170" height="58" rx="8" fill="var(--acc)"/><text x="545" y="60" fill="#111" text-anchor="middle">faltam 10 jardas</text><text x="545" y="84" fill="#111" text-anchor="middle">p/ o first down</text>
-        <rect x="660" y="430" width="210" height="40" rx="8" fill="#0009"/><text x="765" y="457" fill="#fff" text-anchor="middle">meio do campo: jarda 50</text>
+        <g class="rot"><rect rx="8" fill="var(--blue)"/><text x="334" y="60" fill="#fff" text-anchor="end">linha de</text><text x="334" y="84" fill="#fff" text-anchor="end">scrimmage</text></g>
+        <g class="rot"><rect rx="8" fill="var(--acc)"/><text x="466" y="60" fill="#111">faltam 10 jardas</text><text x="466" y="84" fill="#111">p/ o first down</text></g>
+        <g class="rot"><rect rx="8" fill="#000" fill-opacity=".72"/><text x="600" y="462" fill="#fff" text-anchor="middle">meio do campo: jarda 50</text></g>
       </g>
     </svg>
   </div></div>
@@ -295,6 +295,20 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   for(let y=10;y<=90;y+=10){const x=100+y*10,n=y<=50?y:100-y;nm+=`<text x="${x}" y="150">${n}</text><text x="${x}" y="400" transform="rotate(180 ${x} 386)">${n}</text>`;}
   $('#stripes').innerHTML=st;$('#ylines').innerHTML=yl;$('#nums').innerHTML=nm;
 }
+
+/* Fundo das etiquetas do campo: calculado a partir do texto, para cobrir a frase inteira com qualquer fonte */
+function fitLabels(){
+  $$('.field .rot').forEach(g=>{
+    const r=g.querySelector('rect');
+    const boxes=[...g.querySelectorAll('text')].map(t=>t.getBBox());
+    if(!boxes.length||!boxes[0].width)return;
+    const x=Math.min(...boxes.map(b=>b.x)),y=Math.min(...boxes.map(b=>b.y));
+    const w=Math.max(...boxes.map(b=>b.x+b.width))-x,hh=Math.max(...boxes.map(b=>b.y+b.height))-y;
+    const px=12,py=6;
+    r.setAttribute('x',x-px);r.setAttribute('y',y-py);r.setAttribute('width',w+px*2);r.setAttribute('height',hh+py*2);
+  });
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLabels);
 
 /* ---------- Simulador de descidas ---------- */
 const S={pos:25,down:1,first:35,pts:0};
@@ -551,6 +565,7 @@ function route(){
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(key==='time'?'times':key)));
   const cur=$('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
   document.title=(title||$('#p-'+key).dataset.t)+' · Rumo à Endzone';
+  if(key==='home')fitLabels();
   window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}});
