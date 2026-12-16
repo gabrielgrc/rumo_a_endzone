@@ -38,6 +38,13 @@
 <!-- ============ HOME ============ -->
 
 <section class="page" id="p-home" data-t="Início">
+  <div class="band rodada" id="homeGames" hidden><div class="wrap">
+    <h2 id="hgTit">Jogos da semana</h2>
+    <p class="upd small mute" id="hgUpd"></p>
+    <div class="games" id="hgList"></div>
+    <div class="acts-c"><a class="btn y" href="#placar">Ver o placar completo</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
+  </div></div>
+
   <div class="band hero"><div class="wrap">
     <h1>Futebol americano, explicado para quem está chegando agora</h1>
     <p>Regras, posições, times e onde assistir, tudo em português e sem pressupor que você já sabe o que é um <i>down</i>.</p>
@@ -64,12 +71,6 @@
   </div></div>
   <div class="champ"><div class="wrap"><b>Atual campeão: Seattle Seahawks</b><span>Venceram o Super Bowl LX por 29 a 13 sobre o New England Patriots, em fevereiro de 2026. É o segundo título da equipe.</span><a href="#time-sea">Conheça o time</a></div></div>
 
-  <div class="band rodada" id="homeGames" hidden><div class="wrap">
-    <h2 id="hgTit">Jogos da semana</h2>
-    <p class="upd small mute" id="hgUpd"></p>
-    <div class="games" id="hgList"></div>
-    <div class="acts-c"><a class="btn y" href="#placar">Ver o placar completo</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
-  </div></div>
 
   <div class="band"><div class="wrap">
     <h2>Quatro passos para entender um jogo</h2>
@@ -796,6 +797,25 @@ $('#wkSel').addEventListener('change',e=>irSemana(e.target.value));
 $('#wkPrev').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>0)irSemana(PZ.semanas[i-1].v);});
 $('#wkNext').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>=0&&i<PZ.semanas.length-1)irSemana(PZ.semanas[i+1].v);});
 
+/* ---------- Home: linha compacta de resultado (rodada encerrada) ----------
+   Diferente do cartão do Placar: data num bloco de calendário à esquerda,
+   os dois times em linhas finas e o estádio no rodapé da linha. */
+function linhaResultado(g){
+  const meu=MEU&&(g.fora.ab===MEU||g.casa.ab===MEU);
+  const dia=cap(fmt({weekday:'short'}).format(g.data).replace('.','')), dm=fDM.format(g.data);
+  const lado=x=>{
+    const t=timeDe(x.ab,x.nome), link=byId[t[0].toLowerCase()], placar=!/POSTPONED|CANCEL/.test(g.nomeSt);
+    return `<${link?`a href="#time-${t[0].toLowerCase()}"`:'span'} class="rt${x.venceu?' venceu':''}${g.estado==='post'&&x.venceu===false?' perdeu':''}">
+      ${badge(t)}<span class="nm"><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span></span>
+      <span class="pl">${placar?esc(x.pts):''}</span></${link?'a':'span'}>`;
+  };
+  return `<article class="res${meu?' meu':''}">
+    <div class="cal" aria-label="${esc(cap(fDia.format(g.data)))}"><span>${dia}</span><b>${dm}</b><span>${hora(g.data)}</span></div>
+    <div class="rtimes">${lado(g.fora)}${lado(g.casa)}</div>
+    <div class="rpe small mute"><span class="rst">${statusJogo(g)}</span>${g.local?`<span>Estádio: ${esc(g.local)}</span>`:''}</div>
+  </article>`;
+}
+
 /* ---------- Home: faixa com os jogos da semana ---------- */
 async function faixaHome(){
   let jogos;
@@ -808,13 +828,12 @@ async function faixaHome(){
   const meu=lista.find(g=>MEU&&(g.fora.ab===MEU||g.casa.ab===MEU));
   if(meu)lista=[meu,...lista.filter(g=>g!==meu)];
   $('#hgTit').textContent=vivos.length?'Ao vivo agora':prox.length?'Próximos jogos':'Últimos resultados';
-  /* Com jogo ao vivo, a faixa vira a primeira coisa da Home (acima da apresentação);
-     sem jogo ao vivo, volta para baixo da faixa do campeão */
-  const faixa=$('#homeGames'), home=$('#p-home');
-  if(vivos.length){if(home.firstElementChild!==faixa)home.prepend(faixa);}
-  else if(faixa.previousElementSibling!==$('#p-home .champ'))$('#p-home .champ').after(faixa);
-  faixa.classList.toggle('topo',vivos.length>0);
-  $('#hgList').innerHTML=lista.slice(0,4).map(cartaoJogo).join('');
+  /* A faixa de jogos é sempre a primeira coisa da Home, acima da apresentação
+     (ao vivo, próximos jogos ou últimos resultados). A borda vermelha só aparece com jogo ao vivo. */
+  $('#homeGames').classList.toggle('topo',vivos.length>0);
+  const resultados=!vivos.length&&!prox.length;   // rodada encerrada: mostra todos os jogos
+  $('#hgList').className=resultados?'resultados':'games';
+  $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):lista.slice(0,4).map(cartaoJogo).join('');
   $('#hgUpd').textContent=`Atualizado às ${hora(new Date())}`+(vivos.length?' · atualiza sozinho durante os jogos':'');
   $('#homeGames').hidden=false;
 }
