@@ -1806,3 +1806,116 @@ a.rt:hover .nm {
     font-size: 18px;
   }
 }
+
+/* ========== Odds: favorito e azarão (painel que abre ao clicar no confronto) ========== */
+.game,
+.res {
+  cursor: pointer;
+}
+
+.oddsbtn {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 15px;
+  background: transparent;
+  border: 2px dashed var(--line);
+  color: var(--ink);
+}
+
+.oddsbtn[aria-expanded="true"] {
+  border-style: solid;
+  border-color: var(--acc);
+}
+
+.res .oddsbtn,
+.res .odds {
+  grid-column: 1 / -1;
+}
+
+.odds {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  cursor: auto;
+}
+
+.odds p {
+  margin: 0;
+  max-width: none;
+}
+
+.otit {
+  line-height: 1.35;
+}
+
+.olin {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+.olin + .olin {
+  border-top: 1px solid var(--line);
+}
+
+.olin .badge {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  border-width: 2px;
+  border-radius: 6px;
+}
+
+.otag {
+  font: 700 12px/1.4 Barlow,sans-serif;
+  border-radius: 6px;
+  padding: 1px 7px;
+}
+
+.ofav .otag {
+  background: var(--acc);
+  color: #111;
+}
+
+.oaz .otag {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.ov {
+  font: 400 22px/1 var(--title);
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.och {
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.oleg {
+  border-left: 4px solid var(--acc);
+  padding: 4px 0 4px 10px;
+  display: grid;
+  gap: 4px;
+}
+
+@media(max-width:480px) {
+  .olin {
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .och {
+    display: none;
+  }
+}
+
+.odds[hidden] {
+  display: none;
+}
