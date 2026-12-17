@@ -115,6 +115,7 @@
     <div class="grid largo">
       <div class="card"><h3>Os números ao lado do time</h3><p class="flush">São a campanha na temporada: <b>8-4</b> quer dizer 8 vitórias e 4 derrotas. Se aparecer um terceiro número, são empates.</p></div>
       <div class="card"><h3>A faixa escura do jogo ao vivo</h3><p class="flush">Mostra a descida do jeito que a TV mostra (<b>3rd &amp; 4</b>) e a tradução logo abaixo. A <span class="bola" aria-hidden="true"></span> bolinha marrom indica quem está com a bola. Reveja a <a href="#comece">lição sobre descidas</a>.</p></div>
+      <div class="card"><h3>Favorito e azarão</h3><p class="flush">Toque em <b>Ver favorito e azarão</b> em qualquer jogo para ver as odds da DraftKings, uma das maiores casas de apostas dos Estados Unidos. Elas mostram quem o mercado espera que vença. Antes do jogo e durante a partida elas se atualizam sozinhas. Depois do apito final, ficam as odds de logo antes do início.</p></div>
       <div class="card"><h3>Onde assistir</h3><p class="flush">O placar não mostra os canais brasileiros, que mudam a cada jogo. Veja a página <a href="#assistir">Onde assistir</a> para saber quem transmite cada faixa de horário.</p></div>
     </div>
   </div></div>
@@ -331,6 +332,7 @@
     <h1>Feito para o fã brasileiro que está começando</h1>
     <img class="logo-sobre" src="img/logo.png" alt="Logo do Rumo à Endzone: uma bola de futebol americano dourada com as letras RE">
     <p>O <b>Rumo à Endzone</b> nasceu de uma ideia simples: a NFL cresce rápido no Brasil, mas quase todo conteúdo parte do princípio de que você já entende o jogo. Aqui é o contrário. Explicamos do zero, em português, com comparações com o futebol que a gente conhece desde criança.</p>
+    <p>O site está sendo construído em etapas. Agora você encontra o placar dos jogos ao vivo, a classificação atualizada, o guia para iniciantes, as posições, as regras, o glossário, os 32 times, o quiz e onde assistir. Em breve chegam o calendário da temporada, uma página sobre o Super Bowl, a NFL no Brasil e notícias.</p>
     <p>O placar e a classificação usam os dados públicos de resultados da ESPN e se atualizam automaticamente. Os horários são sempre os de Brasília.</p>
     <div class="card estreito"><h3>Aviso</h3><p class="flush">Este é um site independente, feito por fãs, sem ligação com a NFL ou com os times. Nomes de times e competições pertencem aos seus donos.</p></div>
   </div></div>
@@ -668,6 +670,7 @@ function timeDe(ab,nome){
 const apelido=t=>t[1].split(' ').pop();   // "Kansas City Chiefs" -> "Chiefs"
 
 /* ---------- Placar: leitura dos dados ---------- */
+const JOGOS={};   // id do jogo -> último estado lido (usado pelo painel de odds)
 function lerJogo(ev){
   const c=ev.competitions[0], st=c.status||ev.status, ty=st.type||{};
   const lado=x=>({
@@ -677,12 +680,13 @@ function lerJogo(ev){
   });
   const fora=c.competitors.find(x=>x.homeAway==='away'), casa=c.competitors.find(x=>x.homeAway==='home');
   return {
-    id:ev.id, data:new Date(ev.date), estado:ty.state, nomeSt:ty.name||'', det:ty.detail||'',
+    id:ev.id, comp:c.id||ev.id, data:new Date(ev.date), estado:ty.state, nomeSt:ty.name||'', det:ty.detail||'',
     per:st.period||0, rel:st.displayClock||'', fora:lado(fora), casa:lado(casa),
     sit:c.situation||null, local:[c.venue?.fullName,c.venue?.address?.city].filter(Boolean).join(', '),
     neutro:!!c.neutralSite
   };
 }
+const lerJogoSalvo=ev=>{const g=lerJogo(ev);JOGOS[g.id]=g;return g;};
 const ORD=['','1º','2º','3º','4º'];
 function statusJogo(g){
   const n=g.nomeSt;
@@ -729,6 +733,7 @@ function cartaoJogo(g){
     ${linhaTime(g,g.fora,false)}${linhaTime(g,g.casa,true)}
     ${situacao(g)}
     ${g.local?`<div class="gl small mute">${esc(g.local)}</div>`:''}
+    ${blocoOdds(g)}
   </article>`;
 }
 
@@ -750,7 +755,7 @@ const PZ={sel:null,semanas:[],ano:null,jogos:[]};   // sel = semana escolhida (n
 async function dadosPlacar(sel){
   const url=sel?`${URL_PLACAR}?seasontype=${sel.tipo}&week=${sel.sem}&dates=${sel.ano}`:URL_PLACAR;
   const d=await carregar(url,20e3);
-  return {d,jogos:(d.events||[]).map(lerJogo).sort((a,b)=>a.data-b.data)};
+  return {d,jogos:(d.events||[]).map(lerJogoSalvo).sort((a,b)=>a.data-b.data)};
 }
 function horaAtualizacao(el,erro,temDados){
   el.textContent=erro
@@ -786,6 +791,7 @@ async function placar(){
       +dias.map(dd=>`<h3 class="dia">${cap(dd.k)}</h3>${dd.j.map(cartaoJogo).join('')}`).join('');
   }
   horaAtualizacao($('#pzUpd'),false);
+  oddsAbertas();
 }
 function irSemana(v){
   const w=PZ.semanas.find(x=>x.v===v);if(!w)return;
@@ -796,6 +802,89 @@ function irSemana(v){
 $('#wkSel').addEventListener('change',e=>irSemana(e.target.value));
 $('#wkPrev').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>0)irSemana(PZ.semanas[i-1].v);});
 $('#wkNext').addEventListener('click',()=>{const i=PZ.semanas.findIndex(w=>w.v===$('#wkSel').value);if(i>=0&&i<PZ.semanas.length-1)irSemana(PZ.semanas[i+1].v);});
+
+/* ---------- Odds: favorito e azarão (só aparecem depois do clique) ----------
+   Fonte: odds da DraftKings repassadas pela ESPN, um endereço por jogo.
+   Provedor 100 = DraftKings (antes do jogo: abertura, atual e fechamento).
+   Provedor 200 = DraftKings - Live Odds (durante o jogo). */
+const ABERTOS=new Set(), ODDS_HTML={};
+const urlOdds=g=>`https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/${g.id}/competitions/${g.comp}/odds`;
+const idadeOdds=g=>g.estado==='in'?25e3:g.estado==='pre'?4*60e3:6*3600e3;
+function numOdd(m){
+  const v=m&&(m.american??m.alternateDisplayValue);
+  if(v==null||v==='')return null;
+  if(/even/i.test(v))return 100;
+  const n=Number(String(v).replace('+',''));
+  return isFinite(n)&&n!==0?n:null;
+}
+const txtOdd=n=>n>0?'+'+n:String(n);
+const chance=n=>Math.round(n<0?-n/(-n+100)*100:100/(n+100)*100);
+/* Odd de um lado numa fase (current/close), com alternativas quando a fase não vier */
+function oddLado(lado,fases){
+  for(const f of fases){const n=numOdd(lado?.[f]?.moneyLine);if(n!=null)return n;}
+  if(fases.includes('linha')&&typeof lado?.moneyLine==='number')return lado.moneyLine;
+  return null;
+}
+function lerOdds(d,g){
+  const it=d.items||[];
+  const pre=it.find(x=>x.provider?.id==='100')||it.find(x=>!/live/i.test(x.provider?.name||''));
+  const vivo=it.find(x=>x.provider?.id==='200')||it.find(x=>/live/i.test(x.provider?.name||''));
+  const par=(o,fases)=>o?{f:oddLado(o.awayTeamOdds,fases),c:oddLado(o.homeTeamOdds,fases)}:null;
+  const antes=par(pre,['close','linha','current']);           // logo antes do início
+  const atual=par(pre,['current','linha','close']);           // antes do jogo, valor do momento
+  const aoVivo=par(vivo,['current']);
+  const ok=p=>p&&p.f!=null&&p.c!=null;
+  return {antes:ok(antes)?antes:null,atual:ok(atual)?atual:null,aoVivo:ok(aoVivo)?aoVivo:null};
+}
+function linhasOdds(g,p){
+  const fora=timeDe(g.fora.ab,g.fora.nome), casa=timeDe(g.casa.ab,g.casa.nome);
+  if(p.f===p.c)return `<p class="oeq">Jogo equilibrado: os dois times pagam ${txtOdd(p.f)}, sem favorito.</p>`;
+  const favFora=p.f<p.c;
+  const lin=(t,n,fav)=>`<div class="olin ${fav?'ofav':'oaz'}">${badge(t)}<span class="nm"><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span></span><span class="otag">${fav?'Favorito':'Azarão'}</span><b class="ov">${txtOdd(n)}</b><span class="och small mute">≈ ${chance(n)}%</span></div>`;
+  return favFora?lin(fora,p.f,true)+lin(casa,p.c,false):lin(casa,p.c,true)+lin(fora,p.f,false);
+}
+const LEGENDA=`<div class="oleg small"><b>Como ler as odds americanas</b>
+  <p><b>Sinal de menos (ex.: -150) = favorito.</b> É quanto seria preciso apostar para lucrar 100. Quanto mais negativo, mais favorito.</p>
+  <p><b>Sinal de mais (ex.: +130) = azarão.</b> É quanto se lucraria apostando 100. Quanto maior o número, mais azarão.</p>
+  <p>A porcentagem é a chance de vitória que a odd sugere, segundo a casa.</p></div>
+  <p class="oaviso small mute">Informação para dar uma dimensão do que pode acontecer no confronto. Isto NÃO é recomendação de aposta. Apostas são proibidas para menores de 18 anos.</p>`;
+function htmlOdds(g,o){
+  const casa='<span class="small mute">DraftKings</span>';
+  let tit,p,extra='';
+  if(g.estado==='in'&&o.aoVivo){tit='Odds ao vivo · mudam conforme o jogo';p=o.aoVivo;
+    if(o.antes)extra=`<p class="small mute oant">Antes do início: ${esc(g.fora.ab)} ${txtOdd(o.antes.f)} · ${esc(g.casa.ab)} ${txtOdd(o.antes.c)}</p>`;}
+  else if(g.estado==='in'&&o.antes){tit='Odds de logo antes do início (as odds ao vivo não estão disponíveis agora)';p=o.antes;}
+  else if(g.estado==='pre'&&(o.atual||o.antes)){tit='Odds atuais · atualizam até o início da partida';p=o.atual||o.antes;}
+  else if(g.estado==='post'&&o.antes){tit='Odds de logo antes do início do jogo';p=o.antes;}
+  else return `<p class="small mute">As odds ainda não estão disponíveis para este jogo.</p>${LEGENDA}`;
+  const quando=g.estado==='post'?'':`<span class="small mute"> · atualizadas às ${hora(new Date())}</span>`;
+  return `<p class="otit"><b>${tit}</b> ${casa}${quando}</p>${linhasOdds(g,p)}${extra}${LEGENDA}`;
+}
+function blocoOdds(g){
+  if(/POSTPONED|CANCEL/.test(g.nomeSt))return '';
+  const ab=ABERTOS.has(g.id);
+  return `<button type="button" class="oddsbtn" data-odds="${g.id}" aria-expanded="${ab}">${ab?'Esconder favorito e azarão':'Ver favorito e azarão'}</button>
+    <div class="odds" data-painel="${g.id}"${ab?'':' hidden'}>${ODDS_HTML[g.id]||'<p class="small mute">Carregando as odds…</p>'}</div>`;
+}
+async function mostrarOdds(id){
+  const g=JOGOS[id];if(!g)return;
+  let html;
+  try{html=htmlOdds(g,lerOdds(await carregar(urlOdds(g),idadeOdds(g)),g));}
+  catch(e){html=ODDS_HTML[id]||`<p class="small mute">Não conseguimos carregar as odds agora. Tentaremos de novo na próxima atualização.</p>`;}
+  ODDS_HTML[id]=html;
+  $$(`[data-painel="${id}"]`).forEach(p=>{p.innerHTML=html;});
+}
+function oddsAbertas(){ABERTOS.forEach(id=>mostrarOdds(id));}
+document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-odds]');
+  if(!b&&!e.target.closest('a,button,select,.odds'))b=e.target.closest('.game,.res')?.querySelector('[data-odds]');   // clique no próprio confronto
+  if(!b)return;
+  const id=b.dataset.odds, abrir=!ABERTOS.has(id);
+  abrir?ABERTOS.add(id):ABERTOS.delete(id);
+  $$(`[data-odds="${id}"]`).forEach(x=>{x.setAttribute('aria-expanded',abrir);x.textContent=abrir?'Esconder favorito e azarão':'Ver favorito e azarão';});
+  $$(`[data-painel="${id}"]`).forEach(p=>p.hidden=!abrir);
+  if(abrir)mostrarOdds(id);
+});
 
 /* ---------- Home: linha compacta de resultado (rodada encerrada) ----------
    Diferente do cartão do Placar: data num bloco de calendário à esquerda,
@@ -813,6 +902,7 @@ function linhaResultado(g){
     <div class="cal" aria-label="${esc(cap(fDia.format(g.data)))}"><span>${dia}</span><b>${dm}</b><span>${hora(g.data)}</span></div>
     <div class="rtimes">${lado(g.fora)}${lado(g.casa)}</div>
     <div class="rpe small mute"><span class="rst">${statusJogo(g)}</span>${g.local?`<span>Estádio: ${esc(g.local)}</span>`:''}</div>
+    ${blocoOdds(g)}
   </article>`;
 }
 
@@ -836,6 +926,7 @@ async function faixaHome(){
   $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):lista.slice(0,4).map(cartaoJogo).join('');
   $('#hgUpd').textContent=`Atualizado às ${hora(new Date())}`+(vivos.length?' · atualiza sozinho durante os jogos':'');
   $('#homeGames').hidden=false;
+  oddsAbertas();
 }
 
 /* ---------- Classificação: leitura dos dados ---------- */
