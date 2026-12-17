@@ -1782,3 +1782,27 @@ a.rt:hover .nm {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Selo do atual campeão na faixa dourada da Home */
+.champ .campeao {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.champ .campeao .badge {
+  width: 56px;
+  height: 56px;
+  font-size: 21px;
+  border-width: 4px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+@media(max-width:560px) {
+  .champ .campeao .badge {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+}
