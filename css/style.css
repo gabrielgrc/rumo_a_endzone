@@ -1625,14 +1625,101 @@ a.gt:hover {
 }
 
 /* Com 11 itens no menu, entre 861 e 1439 px a marca mostra só o símbolo */
-@media (min-width:861px) and (max-width:1439px) {
+/* Cabeçalho: todas as abas sempre inteiras.
+   No computador, as abas quebram para uma segunda linha quando não cabem.
+   No celular, o botão "Menu" abre a lista completa. */
+nav {
+  flex-wrap: wrap;
+  overflow: visible;
+  justify-content: flex-end;
+  row-gap: 2px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+header .in {
+  max-width: 1640px;
+}
+
+@media (min-width:861px) and (max-width:1579px) {
   .logo {
     font-size: 0;
     gap: 0;
   }
   nav a {
-    padding-inline: 7px;
-    font-size: 14.5px;
+    padding-inline: 9px;
+  }
+}
+
+@media(max-width:480px) {
+  .logo {
+    font-size: 12px;
+    letter-spacing: .12em;
+    gap: 8px;
+  }
+  .logo img {
+    height: 34px;
+  }
+}
+
+@media(max-width:860px) {
+  header .in {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #ffffff55;
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 16px;
+  }
+  .menu-ic,
+  .menu-ic::before,
+  .menu-ic::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  .menu-ic {
+    position: relative;
+  }
+  .menu-ic::before,
+  .menu-ic::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-ic::before {
+    top: -6px;
+  }
+  .menu-ic::after {
+    top: 6px;
+  }
+  nav {
+    display: none;
+    flex-basis: 100%;
+    margin: 4px 0 6px;
+  }
+  body.menu-aberto nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  body.menu-aberto nav a {
+    text-align: center;
+    background: #ffffff12;
+  }
+  body.menu-aberto nav a.on {
+    background: var(--acc);
   }
 }
 
@@ -1918,4 +2005,9 @@ a.rt:hover .nm {
 
 .odds[hidden] {
   display: none;
+}
+
+/* Página Sobre: título do aviso centralizado */
+.aviso h3 {
+  text-align: center;
 }
