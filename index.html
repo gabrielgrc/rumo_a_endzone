@@ -18,6 +18,7 @@
     <img src="img/logo-marca.png" alt="" width="85" height="40">
     Rumo à Endzone
   </a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="menu-ic" aria-hidden="true"></span>Menu</button>
   <nav id="nav" aria-label="Seções do site">
     <a href="#home">Início</a>
     <a href="#placar">Placar</a>
@@ -332,9 +333,9 @@
     <h1>Feito para o fã brasileiro que está começando</h1>
     <img class="logo-sobre" src="img/logo.png" alt="Logo do Rumo à Endzone: uma bola de futebol americano dourada com as letras RE">
     <p>O <b>Rumo à Endzone</b> nasceu de uma ideia simples: a NFL cresce rápido no Brasil, mas quase todo conteúdo parte do princípio de que você já entende o jogo. Aqui é o contrário. Explicamos do zero, em português, com comparações com o futebol que a gente conhece desde criança.</p>
-    <p>O site está sendo construído em etapas. Agora você encontra o placar dos jogos ao vivo, a classificação atualizada, o guia para iniciantes, as posições, as regras, o glossário, os 32 times, o quiz e onde assistir. Em breve chegam o calendário da temporada, uma página sobre o Super Bowl, a NFL no Brasil e notícias.</p>
     <p>O placar e a classificação usam os dados públicos de resultados da ESPN e se atualizam automaticamente. Os horários são sempre os de Brasília.</p>
-    <div class="card estreito"><h3>Aviso</h3><p class="flush">Este é um site independente, feito por fãs, sem ligação com a NFL ou com os times. Nomes de times e competições pertencem aos seus donos.</p></div>
+    <p>Ao clicar em um confronto, você vê quem é o favorito e quem é o azarão segundo as odds da DraftKings, uma das maiores casas de apostas dos Estados Unidos, também repassadas pela ESPN. Antes do jogo, as odds se atualizam a cada poucos minutos. Durante a partida, mostram as odds ao vivo, atualizadas junto com o placar. Depois do apito final, ficam registradas as odds de logo antes do início. Elas servem para dar uma dimensão do que pode acontecer no confronto e não são recomendação de aposta.</p>
+    <div class="card estreito aviso"><h3>Aviso</h3><p class="flush">Este é um site independente, feito por fãs, sem ligação com a NFL ou com os times. Nomes de times e competições pertencem aos seus donos.</p></div>
   </div></div>
 </section>
 
@@ -1043,6 +1044,15 @@ async function atualizar(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(RELOGIO);else atualizar();});
 document.addEventListener('click',e=>{if(e.target.closest('[data-retry]')){e.target.closest('.card').outerHTML='<p class="vazio">Carregando…</p>';atualizar();}});
 
+/* ---------- Menu do celular: o botão "Menu" abre a lista com todas as abas ---------- */
+function fecharMenu(){document.body.classList.remove('menu-aberto');$('#menuBtn').setAttribute('aria-expanded','false');}
+$('#menuBtn').addEventListener('click',()=>{
+  const abrir=!document.body.classList.contains('menu-aberto');
+  document.body.classList.toggle('menu-aberto',abrir);
+  $('#menuBtn').setAttribute('aria-expanded',abrir);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharMenu();});
+
 /* ---------- Rótulos das tabelas no celular ---------- */
 $$('table.stack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hd[i]||''));});
 
@@ -1053,7 +1063,7 @@ function route(){
   else if(!$('#p-'+h)){key=h='home';}
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+key));
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(key==='time'?'times':key)));
-  const cur=$('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  fecharMenu();
   document.title=(title||$('#p-'+key).dataset.t)+' · Rumo à Endzone';
   if(key==='home')fitLabels();
   PAGINA=key;atualizar();
