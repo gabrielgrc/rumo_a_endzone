@@ -69,7 +69,7 @@
       </g>
     </svg>
   </div></div>
-  <div class="champ"><div class="wrap"><b>Atual campeão: Seattle Seahawks</b><span>Venceram o Super Bowl LX por 29 a 13 sobre o New England Patriots, em fevereiro de 2026. É o segundo título da equipe.</span><a href="#time-sea">Conheça o time</a></div></div>
+  <div class="champ"><div class="wrap"><a class="campeao" href="#time-sea" id="champSelo" aria-label="Seattle Seahawks"></a><b>Atual campeão: Seattle Seahawks</b><span>Venceram o Super Bowl LX por 29 a 13 sobre o New England Patriots, em fevereiro de 2026. É o segundo título da equipe.</span><a href="#time-sea">Conheça o time</a></div></div>
 
 
   <div class="band"><div class="wrap">
@@ -552,6 +552,7 @@ const light=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*
 const badge=t=>`<span class="badge" style="background:${t[6]};color:${light(t[6])?'#111':'#fff'};border-color:${t[7]}">${t[0]}</span>`;
 const byId=Object.fromEntries(T.map(t=>[t[0].toLowerCase(),t]));
 const DIVS=['Leste','Norte','Sul','Oeste'];
+$('#champSelo').innerHTML=badge(byId.sea);   // selo do atual campeão na faixa dourada da Home
 $('#teamList').innerHTML=['AFC','NFC'].map(c=>`<div class="conf"><h2>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h2><div class="divs">${DIVS.map(d=>`<div class="div"><h3>${c} ${d}</h3><div class="tl">${T.filter(t=>t[3]===c&&t[4]===d).map(t=>`<a href="#time-${t[0].toLowerCase()}">${badge(t)}<span><span class="n">${t[1]}</span><br><span class="c">${t[2]}</span></span><span class="sb" title="Títulos do Super Bowl">${t[8].length}</span></a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
 
 function teamPage(t){
