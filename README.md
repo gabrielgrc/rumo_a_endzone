@@ -28,6 +28,7 @@ O site foi inspirado em grandes portais de cobertura da NFL, como ESPN, NFL.com,
 
 - **Início:** apresentação do site, atalhos e uma faixa com os jogos da semana (ao vivo, próximos ou últimos resultados).
 - **Placar:** jogos de cada semana com status em português, horário de Brasília, posse de bola e descida traduzida. Atualiza sozinho a cada 30 segundos durante os jogos.
+- **Favorito e azarão:** ao clicar em um confronto (no Placar ou na Início), abre um painel com as odds americanas da DraftKings e uma legenda de como lê-las: odds atuais antes do jogo, ao vivo durante a partida e as de logo antes do início para jogos encerrados.
 - **Classificação:** tabelas por divisão e a corrida aos playoffs por conferência (seeds 1 a 7), com selos de classificado/eliminado.
 - **Comece por aqui:** 7 lições introdutórias e um simulador de descidas (downs).
 - **Posições:** diagrama de campo clicável com a função de cada jogador.
@@ -38,14 +39,9 @@ O site foi inspirado em grandes portais de cobertura da NFL, como ESPN, NFL.com,
 - **Onde assistir:** opções de transmissão no Brasil na temporada 2026/27, com horários de Brasília.
 - **Sobre:** informações sobre o projeto.
 
-## 🗺️ Próximos passos
-
-- **Fase 2:** calendário da temporada, página do Super Bowl, NFL no Brasil e seção de notícias/blog.
-- ~~**Fase 3:** classificação e resultados atualizados automaticamente~~ (concluída em dezembro de 2026).
-
 ## 📡 Dados ao vivo
 
-O placar e a classificação usam os dados públicos de resultados da ESPN (`site.api.espn.com`), buscados direto pelo navegador do visitante. Não há servidor nem chave de acesso. Esses dados não são uma API oficial com garantia: se a ESPN mudar o formato, as páginas mostram um aviso e o resto do site continua funcionando.
+O placar e a classificação usam os dados públicos de resultados da ESPN (`site.api.espn.com`); as odds vêm da DraftKings, repassadas pela ESPN (`sports.core.api.espn.com`), buscados direto pelo navegador do visitante. Não há servidor nem chave de acesso. Esses dados não são uma API oficial com garantia: se a ESPN mudar o formato, as páginas mostram um aviso e o resto do site continua funcionando.
 
 ## 🛠️ Tecnologias
 
