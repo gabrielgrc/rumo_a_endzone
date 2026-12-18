@@ -2011,3 +2011,14 @@ a.rt:hover .nm {
 .aviso h3 {
   text-align: center;
 }
+
+/* Cada cartão de jogo tem a própria altura: abrir as odds de um jogo
+   não estica os cartões vizinhos da mesma linha */
+.games,
+.resultados {
+  align-items: start;
+}
+
+.upd:empty {
+  display: none;
+}
