@@ -21,7 +21,7 @@
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="menu-ic" aria-hidden="true"></span>Menu</button>
   <nav id="nav" aria-label="Seções do site">
     <a href="#home">Início</a>
-    <a href="#placar">Placar</a>
+    <a href="#placar">Jogos</a>
     <a href="#classificacao">Classificação</a>
     <a href="#comece">Comece por aqui</a>
     <a href="#posicoes">Posições</a>
@@ -41,9 +41,8 @@
 <section class="page" id="p-home" data-t="Início">
   <div class="band rodada" id="homeGames" hidden><div class="wrap">
     <h2 id="hgTit">Jogos da semana</h2>
-    <p class="upd small mute" id="hgUpd"></p>
     <div class="games" id="hgList"></div>
-    <div class="acts-c"><a class="btn y" href="#placar">Ver o placar completo</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
+    <div class="acts-c"><a class="btn y" href="#placar">Ver todos os jogos da rodada</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
   </div></div>
 
   <div class="band hero"><div class="wrap">
@@ -97,9 +96,9 @@
 
 <!-- ============ PLACAR (Fase 3: dados ao vivo) ============ -->
 
-<section class="page" id="p-placar" data-t="Placar">
+<section class="page" id="p-placar" data-t="Jogos">
   <div class="band"><div class="wrap">
-    <h1>Placar da rodada</h1>
+    <h1>Jogos da rodada</h1>
     <p class="mute">Os jogos da semana, no horário de Brasília. Durante as partidas a página se atualiza sozinha, sem precisar recarregar.</p>
     <div class="ctrl">
       <button type="button" id="wkPrev" aria-label="Semana anterior">←</button>
@@ -343,7 +342,7 @@
 
 <footer class="band"><div class="wrap">
   <div class="rodape-marca"><img src="img/logo-marca.png" alt=""><div><b class="marca">Rumo à Endzone</b><br><span class="small">A NFL explicada em português. Site independente, sem ligação oficial com a liga.</span></div></div>
-  <nav aria-label="Rodapé"><a href="#placar">Placar</a><a href="#classificacao">Classificação</a><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
+  <nav aria-label="Rodapé"><a href="#placar">Jogos</a><a href="#classificacao">Classificação</a><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
 </div></footer>
 
 <script>
@@ -761,7 +760,7 @@ async function dadosPlacar(sel){
 function horaAtualizacao(el,erro,temDados){
   el.textContent=erro
     ?(temDados?'Não foi possível atualizar agora. Tentaremos de novo em instantes.':'')
-    :`Atualizado às ${hora(new Date())}`+(PZ.jogos.some(g=>g.estado==='in')?' · ao vivo, atualiza a cada 30 segundos':'');
+    :'';   // sem "Atualizado às": a linha só aparece quando a atualização falha
 }
 function erroCaixa(msg){
   return `<div class="card erro" role="status"><h3>${msg}</h3><p>Pode ser uma instabilidade na conexão ou na fonte dos dados. Enquanto isso, o resto do site funciona normalmente.</p><button type="button" class="y" data-retry>Tentar de novo</button></div>`;
@@ -925,7 +924,6 @@ async function faixaHome(){
   const resultados=!vivos.length&&!prox.length;   // rodada encerrada: mostra todos os jogos
   $('#hgList').className=resultados?'resultados':'games';
   $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):lista.slice(0,4).map(cartaoJogo).join('');
-  $('#hgUpd').textContent=`Atualizado às ${hora(new Date())}`+(vivos.length?' · atualiza sozinho durante os jogos':'');
   $('#homeGames').hidden=false;
   oddsAbertas();
 }
