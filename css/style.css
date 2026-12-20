@@ -2022,3 +2022,67 @@ a.rt:hover .nm {
 .upd:empty {
   display: none;
 }
+
+/* Indicação em palavras do jogo do time do visitante ("Destacar meu time") */
+.chip.seu {
+  background: var(--acc);
+  color: #111;
+  margin-left: auto;
+}
+
+.res-seu {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-left: 0 !important;
+}
+
+/* Lista de times: número de títulos com a explicação ao lado */
+.tl .sb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.tl .sb b {
+  font: 400 26px/1 var(--title);
+}
+
+.tl .sb span {
+  font: 600 12px/1.15 Barlow,sans-serif;
+  color: var(--mute);
+}
+
+/* Página do time: edição do Super Bowl com a temporada */
+.rings span {
+  display: inline-grid;
+  line-height: 1.25;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+.rings small {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tl .sb {
+  flex: none;
+}
+
+.tl a > span:not(.sb):not(.badge) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Número em cima e a explicação embaixo, para ocupar pouca largura */
+.tl .sb {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  width: 64px;
+}
+
+.tl .sb span {
+  font-size: 11px;
+}
