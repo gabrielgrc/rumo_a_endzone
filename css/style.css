@@ -2090,3 +2090,55 @@ a.rt:hover .nm {
 .acts-c[hidden] {
   display: none;
 }
+
+/* ========== Jogo sozinho na última linha fica centralizado ==========
+   A grade de jogos virou uma linha flexível centralizada. Cada cartão tem a
+   largura de uma coluna (3, 2 ou 1 por linha, conforme o espaço), então um
+   jogo que sobra sozinho na última linha aparece no centro. Vale para a
+   Início (ao vivo, próximos jogos e últimos resultados) e para a página Jogos. */
+.games,
+.resultados {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  container-type: inline-size;
+}
+
+.games {
+  gap: 14px;
+}
+
+.resultados {
+  gap: 10px 16px;
+}
+
+.games > .game,
+.resultados > .res {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* Títulos de dia, resumo "ao vivo", avisos e erros ocupam a linha toda */
+.games > :not(.game),
+.resultados > :not(.res) {
+  flex: 0 0 100%;
+}
+
+@container (min-width: 654px) {
+  .games > .game {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+}
+
+@container (min-width: 988px) {
+  .games > .game {
+    flex-basis: calc((100% - 28px) / 3);
+  }
+}
+
+@container (min-width: 936px) {
+  .resultados > .res {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
