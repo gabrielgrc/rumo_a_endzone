@@ -553,8 +553,12 @@ const light=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*
 const badge=t=>`<span class="badge" style="background:${t[6]};color:${light(t[6])?'#111':'#fff'};border-color:${t[7]}">${t[0]}</span>`;
 const byId=Object.fromEntries(T.map(t=>[t[0].toLowerCase(),t]));
 const DIVS=['Leste','Norte','Sul','Oeste'];
+/* Temporada de cada Super Bowl: a final é jogada no início do ano seguinte à temporada.
+   Super Bowl I = temporada 1966, então a edição n é a temporada 1965 + n (ex.: XXXV = 2000). */
+function romano(r){const v={I:1,V:5,X:10,L:50,C:100};let n=0;for(let i=0;i<r.length;i++){const a=v[r[i]],b=v[r[i+1]]||0;n+=a<b?-a:a;}return n;}
+const temporadaSB=r=>1965+romano(r);
 $('#champSelo').innerHTML=badge(byId.sea);   // selo do atual campeão na faixa dourada da Home
-$('#teamList').innerHTML=['AFC','NFC'].map(c=>`<div class="conf"><h2>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h2><div class="divs">${DIVS.map(d=>`<div class="div"><h3>${c} ${d}</h3><div class="tl">${T.filter(t=>t[3]===c&&t[4]===d).map(t=>`<a href="#time-${t[0].toLowerCase()}">${badge(t)}<span><span class="n">${t[1]}</span><br><span class="c">${t[2]}</span></span><span class="sb" title="Títulos do Super Bowl">${t[8].length}</span></a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+$('#teamList').innerHTML=['AFC','NFC'].map(c=>`<div class="conf"><h2>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h2><div class="divs">${DIVS.map(d=>`<div class="div"><h3>${c} ${d}</h3><div class="tl">${T.filter(t=>t[3]===c&&t[4]===d).map(t=>`<a href="#time-${t[0].toLowerCase()}">${badge(t)}<span><span class="n">${t[1]}</span><br><span class="c">${t[2]}</span></span><span class="sb"><b>${t[8].length}</b><span>${t[8].length===1?'título':'títulos'} do<br>Super Bowl</span></span></a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
 
 function teamPage(t){
   const [ab,name,city,conf,div,since,c1,c2,sb,leg,fun]=t;
@@ -565,7 +569,7 @@ function teamPage(t){
   <div class="band"><div class="wrap">
     <a class="btn back" href="#times">← Todos os times</a>
     <div class="tstats">
-      <div class="card"><b>${sb.length}</b>${sb.length===1?'título':'títulos'} do Super Bowl${sb.length?`<div class="rings">${sb.map(s=>`<span>${s}</span>`).join('')}</div>`:''}</div>
+      <div class="card"><b>${sb.length}</b>${sb.length===1?'título':'títulos'} do Super Bowl${sb.length?`<div class="rings">${sb.map(s=>`<span>Super Bowl ${s}<small>temporada ${temporadaSB(s)}</small></span>`).join('')}</div>`:''}</div>
       <div class="card"><b>${since}</b>${ab==='ARI'?'ano de fundação; entrou na NFL em 1920':ab==='CLE'?'ano de fundação; entrou na NFL em 1950':'ano de fundação'}</div>
       <div class="card"><b>${conf}</b>${conf==='AFC'?'Conferência Americana':'Conferência Nacional'}, divisão ${div}</div>
       <div class="card temporada" id="tmSeason" data-ab="${ab}" hidden></div>
@@ -729,7 +733,7 @@ function linhaTime(g,x,casa){
 function cartaoJogo(g){
   const vivo=g.estado==='in', meu=MEU&&(g.fora.ab===MEU||g.casa.ab===MEU);
   return `<article class="game ${vivo?'vivo':g.estado==='post'?'fim':'pre'}${meu?' meu':''}">
-    <div class="gs">${vivo?'<span class="aovivo">Ao vivo</span>':''}<span>${statusJogo(g)}</span></div>
+    <div class="gs">${vivo?'<span class="aovivo">Ao vivo</span>':''}<span>${statusJogo(g)}</span>${meu?'<span class="chip seu">Jogo do seu time</span>':''}</div>
     ${linhaTime(g,g.fora,false)}${linhaTime(g,g.casa,true)}
     ${situacao(g)}
     ${g.local?`<div class="gl small mute">${esc(g.local)}</div>`:''}
@@ -898,7 +902,7 @@ function linhaResultado(g){
       ${badge(t)}<span class="nm"><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span></span>
       <span class="pl">${placar?esc(x.pts):''}</span></${link?'a':'span'}>`;
   };
-  return `<article class="res${meu?' meu':''}">
+  return `<article class="res${meu?' meu':''}">${meu?'<span class="chip seu res-seu">Jogo do seu time</span>':''}
     <div class="cal" aria-label="${esc(cap(fDia.format(g.data)))}"><span>${dia}</span><b>${dm}</b><span>${hora(g.data)}</span></div>
     <div class="rtimes">${lado(g.fora)}${lado(g.casa)}</div>
     <div class="rpe small mute"><span class="rst">${statusJogo(g)}</span>${g.local?`<span>Estádio: ${esc(g.local)}</span>`:''}</div>
