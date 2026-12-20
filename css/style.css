@@ -2086,3 +2086,7 @@ a.rt:hover .nm {
 .tl .sb span {
   font-size: 11px;
 }
+
+.acts-c[hidden] {
+  display: none;
+}
