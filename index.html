@@ -42,6 +42,12 @@
   <div class="band rodada" id="homeGames" hidden><div class="wrap">
     <h2 id="hgTit">Jogos da semana</h2>
     <div class="games" id="hgList"></div>
+    <div class="acts-c" id="hgActs"><a class="btn y" href="#placar">Ver todos os jogos da rodada</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
+  </div></div>
+
+  <div class="band rodada" id="homeNext" hidden><div class="wrap">
+    <h2>Próximos jogos</h2>
+    <div class="games" id="hnList"></div>
     <div class="acts-c"><a class="btn y" href="#placar">Ver todos os jogos da rodada</a><a class="btn" href="#classificacao">Ver a classificação</a></div>
   </div></div>
 
@@ -913,21 +919,34 @@ function linhaResultado(g){
 /* ---------- Home: faixa com os jogos da semana ---------- */
 async function faixaHome(){
   let jogos;
-  try{({jogos}=await dadosPlacar(null));}catch(e){$('#homeGames').hidden=true;return;}
-  if(!jogos.length){$('#homeGames').hidden=true;return;}
+  const esconder=()=>{$('#homeGames').hidden=true;$('#homeNext').hidden=true;};
+  try{({jogos}=await dadosPlacar(null));}catch(e){esconder();return;}
+  if(!jogos.length){esconder();return;}
   const vivos=jogos.filter(g=>g.estado==='in'),
         prox=jogos.filter(g=>g.estado==='pre'),
         fins=jogos.filter(g=>g.estado==='post').reverse();
-  let lista=[...vivos,...prox,...fins];
-  const meu=lista.find(g=>MEU&&(g.fora.ab===MEU||g.casa.ab===MEU));
-  if(meu)lista=[meu,...lista.filter(g=>g!==meu)];
-  $('#hgTit').textContent=vivos.length?'Ao vivo agora':prox.length?'Próximos jogos':'Últimos resultados';
-  /* A faixa de jogos é sempre a primeira coisa da Home, acima da apresentação
-     (ao vivo, próximos jogos ou últimos resultados). A borda vermelha só aparece com jogo ao vivo. */
-  $('#homeGames').classList.toggle('topo',vivos.length>0);
-  const resultados=!vivos.length&&!prox.length;   // rodada encerrada: mostra todos os jogos
-  $('#hgList').className=resultados?'resultados':'games';
-  $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):lista.slice(0,4).map(cartaoJogo).join('');
+  const eMeu=g=>MEU&&(g.fora.ab===MEU||g.casa.ab===MEU);
+  const meuPrimeiro=l=>{const m=l.find(eMeu);return m?[m,...l.filter(g=>g!==m)]:l;};
+  /* A faixa de jogos é sempre a primeira coisa da Home, acima da apresentação. */
+  if(vivos.length){
+    /* Com jogo ao vivo: a seção vermelha "Ao vivo agora" tem SÓ os jogos ao vivo.
+       Os que ainda vão começar ficam numa seção separada, "Próximos jogos", logo abaixo. */
+    $('#hgTit').textContent='Ao vivo agora';
+    $('#homeGames').classList.add('topo');
+    $('#hgList').className='games';
+    $('#hgList').innerHTML=meuPrimeiro(vivos).map(cartaoJogo).join('');
+    $('#hnList').innerHTML=meuPrimeiro(prox).slice(0,4).map(cartaoJogo).join('');
+    $('#homeNext').hidden=!prox.length;
+    $('#hgActs').hidden=prox.length>0;   // os botões ficam no fim da última seção
+  }else{
+    const resultados=!prox.length;   // rodada encerrada: mostra todos os resultados
+    $('#hgTit').textContent=resultados?'Últimos resultados':'Próximos jogos';
+    $('#homeGames').classList.remove('topo');
+    $('#hgList').className=resultados?'resultados':'games';
+    $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):meuPrimeiro([...prox,...fins]).slice(0,4).map(cartaoJogo).join('');
+    $('#homeNext').hidden=true;
+    $('#hgActs').hidden=false;
+  }
   $('#homeGames').hidden=false;
   oddsAbertas();
 }
