@@ -2142,3 +2142,46 @@ a.rt:hover .nm {
     flex-basis: calc((100% - 16px) / 2);
   }
 }
+
+/* ========== Home: faixa fina de boas-vindas (a apresentação completa fica em "Comece por aqui") ========== */
+.boasvindas {
+  background: var(--deep);
+  color: #fff;
+  padding-block: 22px;
+}
+
+.boasvindas .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.boasvindas p {
+  margin: 0;
+  font-size: 19px;
+  color: #dcdcdc;
+}
+
+.boasvindas p b {
+  color: #fff;
+}
+
+.boasvindas .acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.boasvindas .btn {
+  border-color: #fff;
+  color: #fff;
+}
+
+.boasvindas .btn.y {
+  color: #111;
+  border-color: var(--acc);
+}
