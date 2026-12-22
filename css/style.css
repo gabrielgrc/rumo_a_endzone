@@ -1759,7 +1759,7 @@ header .in {
   margin-top: 8px;
 }
 
-.res {
+.jres {
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 6px 14px;
@@ -1769,12 +1769,12 @@ header .in {
   border-left: 5px solid var(--acc);
 }
 
-.res.meu {
+.jres.meu {
   box-shadow: 0 0 0 3px var(--acc);
 }
 
 /* Bloco de calendário com a data do jogo */
-.res .cal {
+.jres .cal {
   grid-row: span 2;
   background: var(--deep);
   color: #fff;
@@ -1787,14 +1787,14 @@ header .in {
   text-align: center;
 }
 
-.res .cal span {
+.jres .cal span {
   font: 600 12px Barlow,sans-serif;
   text-transform: uppercase;
   letter-spacing: .06em;
   color: #cfcfcf;
 }
 
-.res .cal b {
+.jres .cal b {
   font: 400 22px/1.1 var(--title);
   color: var(--acc);
 }
@@ -1853,7 +1853,7 @@ a.rt:hover .nm {
   color: var(--ink);
 }
 
-.res {
+.jres {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -1861,11 +1861,11 @@ a.rt:hover .nm {
   justify-self: stretch;
 }
 
-.res .cal {
+.jres .cal {
   border: 1px solid var(--line);
 }
 
-.res .cal span:last-child {
+.jres .cal span:last-child {
   text-transform: none;
   letter-spacing: 0;
 }
@@ -1896,7 +1896,7 @@ a.rt:hover .nm {
 
 /* ========== Odds: favorito e azarão (painel que abre ao clicar no confronto) ========== */
 .game,
-.res {
+.jres {
   cursor: pointer;
 }
 
@@ -1916,8 +1916,8 @@ a.rt:hover .nm {
   border-color: var(--acc);
 }
 
-.res .oddsbtn,
-.res .odds {
+.jres .oddsbtn,
+.jres .odds {
   grid-column: 1 / -1;
 }
 
@@ -2114,14 +2114,14 @@ a.rt:hover .nm {
 }
 
 .games > .game,
-.resultados > .res {
+.resultados > .jres {
   flex: 0 0 100%;
   min-width: 0;
 }
 
 /* Títulos de dia, resumo "ao vivo", avisos e erros ocupam a linha toda */
 .games > :not(.game),
-.resultados > :not(.res) {
+.resultados > :not(.jres) {
   flex: 0 0 100%;
 }
 
@@ -2138,7 +2138,7 @@ a.rt:hover .nm {
 }
 
 @container (min-width: 936px) {
-  .resultados > .res {
+  .resultados > .jres {
     flex-basis: calc((100% - 16px) / 2);
   }
 }
@@ -2184,4 +2184,90 @@ a.rt:hover .nm {
 .boasvindas .btn.y {
   color: #111;
   border-color: var(--acc);
+}
+
+/* ========== "Escolha seu time": escolher o time manualmente ========== */
+.caminhos {
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.meuStatus {
+  margin: 8px auto 20px;
+  max-width: 640px;
+  text-align: center;
+}
+
+.meuAtual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 3px solid var(--acc);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.meuAtual > div {
+  display: grid;
+  text-align: left;
+}
+
+.meuAtual b {
+  font-size: 20px;
+}
+
+#meuPick h3 {
+  margin: 18px 0 8px;
+  color: var(--mute);
+}
+
+.meuGrade {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,220px),1fr));
+}
+
+.meuGrade button {
+  justify-content: flex-start;
+  gap: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 10px;
+  min-height: 52px;
+}
+
+.meuGrade button .badge {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  border-width: 2px;
+  border-radius: 8px;
+  flex: none;
+}
+
+.meuGrade button[aria-pressed="true"] {
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 22%, var(--bg));
+}
+
+/* Botão "Este é o meu time" (página do time e resultado do quiz) */
+.meuBtn {
+  margin-top: 10px;
+  min-height: 40px;
+  padding: 6px 14px;
+  background: #ffffffe0;
+  color: #111;
+  border: 2px solid #111;
+}
+
+.meuBtn[aria-pressed="true"] {
+  background: var(--acc);
+  border-color: #111;
 }
