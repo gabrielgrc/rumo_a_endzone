@@ -161,7 +161,7 @@
   <div class="band"><div class="wrap">
     <h2 class="titulo-licoes">O jogo em sete lições</h2>
     <p class="mute">Leia em ordem. Sempre que der, comparamos com o futebol que você já conhece.</p>
-    <div class="toc"><a href="#l1" data-j>Objetivo</a><a href="#l2" data-j>Campo</a><a href="#l3" data-j>Descidas</a><a href="#l4" data-j>Pontuação</a><a href="#l5" data-j>Posse de bola</a><a href="#l6" data-j>Tempo</a><a href="#l7" data-j>Temporada</a></div>
+    <div class="toc"><a href="#l1" data-j>Objetivo</a><a href="#l2" data-j>Campo</a><a href="#l3" data-j>Descidas</a><a href="#l4" data-j>Pontuação</a><a href="#l5" data-j>Posse de bola</a><a href="#l6" data-j>Tempo</a><a href="#l7" data-j>Temporada</a><a href="#ano" data-j class="toc-ano">O ano da NFL</a></div>
 
     <div class="lesson" id="l1">
       <div><h2>Levar a bola até a end zone do adversário</h2>
@@ -229,9 +229,21 @@
       <div><h2>De setembro a fevereiro, sem rebaixamento</h2>
       <p>A temporada regular tem 18 semanas e 17 jogos por time, cada um com uma semana de folga (<i>bye week</i>). Os jogos são principalmente aos domingos, com partidas também às quintas e segundas à noite.</p>
       <p>Em janeiro começam os playoffs, em mata-mata. Os campeões das duas conferências se enfrentam no <b>Super Bowl</b>, no começo de fevereiro.</p>
-      <p>Não existe rebaixamento. Para equilibrar a liga, os piores times escolhem primeiro os novos jogadores vindos das universidades, no <b>Draft</b>, em abril.</p></div>
+      <p>Não existe rebaixamento. Para equilibrar a liga, os piores times escolhem primeiro os novos jogadores vindos das universidades, no <b>Draft</b>, em abril.</p>
+      <p><a href="#ano" data-j>Veja o ano da NFL mês a mês</a>, do primeiro jogo da temporada ao Draft.</p></div>
       <div class="tip"><b>Equilíbrio é a marca da NFL</b>Com o Draft e um teto de salários igual para todos, um time ruim pode virar candidato ao título em um ou dois anos. Torcer para um azarão aqui não é causa perdida.</div>
     </div>
+  </div></div>
+  <!-- O ano da NFL: linha do tempo mês a mês (Fase 2, "Calendário") -->
+  <div class="band alt" id="ano"><div class="wrap">
+    <h2 class="titulo-licoes">O ano da NFL</h2>
+    <p class="mute ano-intro">A bola rola de setembro a fevereiro, mas a liga não para no resto do ano. Veja o que acontece em cada mês.</p>
+    <div class="ano-fases" aria-hidden="true">
+      <span class="f-temp">Temporada regular</span><span class="f-play">Playoffs e Super Bowl</span><span class="f-entre">Entressafra</span><span class="f-pre">Pré-temporada</span>
+    </div>
+    <div class="ano-faixa" id="anoFaixa"></div>
+    <ol class="ano" id="anoLista"></ol>
+    <p class="small mute ano-nota">As datas exatas mudam um pouco a cada ano. Os jogos de cada semana estão na página <a href="#placar">Jogos</a>.</p>
   </div></div>
 </section>
 
@@ -1107,6 +1119,34 @@ async function atualizar(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(RELOGIO);else atualizar();});
 document.addEventListener('click',e=>{if(e.target.closest('[data-retry]')){e.target.closest('.card').outerHTML='<p class="vazio">Carregando…</p>';atualizar();}});
+
+/* ---------- Comece por aqui: "O ano da NFL" (linha do tempo mês a mês) ----------
+   m = mês (0 = janeiro). f = fase: temp, play, entre, pre. A ordem começa em setembro. */
+const ANO=[
+  {m:8,f:'temp',t:'Começa a temporada regular',x:'O primeiro jogo é numa quinta-feira à noite, tradicionalmente na casa do atual campeão. No domingo seguinte entram em campo quase todos os 32 times. Nos últimos anos, o Brasil recebeu um jogo em setembro: São Paulo em 2024 e 2025 e o Maracanã, no Rio, em 2026.',l:['#placar','Ver os jogos da rodada']},
+  {m:9,f:'temp',t:'A temporada a todo vapor',x:'Jogos aos domingos, às quintas e às segundas à noite. Os times começam a cumprir a semana de folga (bye week), e a liga leva partidas para fora dos EUA, como Londres.'},
+  {m:10,f:'temp',t:'Prazo de trocas e Dia de Ação de Graças',x:'No começo do mês termina o prazo para os times trocarem jogadores entre si. Na quarta quinta-feira, feriado de Ação de Graças nos EUA, há três jogos no mesmo dia, e Detroit Lions e Dallas Cowboys sempre jogam em casa.'},
+  {m:11,f:'temp',t:'Reta final e corrida aos playoffs',x:'Cada vitória pesa: os times brigam pelas sete vagas de cada conferência e começam a garantir a classificação. Nos últimos anos, a liga também marcou jogos no dia de Natal.',l:['#classificacao','Ver a corrida aos playoffs']},
+  {m:0,f:'play',t:'Última rodada e playoffs',x:'A 18ª e última semana da temporada regular acontece no começo do mês. Depois vem o mata-mata: rodada de wild card (o 1º de cada conferência folga), semifinais de conferência e as finais da AFC e da NFC, que definem quem vai ao Super Bowl.'},
+  {m:1,f:'play',t:'Super Bowl',x:'Os campeões da AFC e da NFC decidem o título num domingo de fevereiro, em campo escolhido anos antes. Na semana anterior acontece o Pro Bowl, o jogo das estrelas. Acabou o Super Bowl, começa a entressafra.'},
+  {m:2,f:'entre',t:'Combine e mercado de jogadores',x:'No começo do mês termina o Combine, uma semana de testes físicos dos universitários que vão entrar no Draft. Em meados de março abre a free agency: jogadores com contrato encerrado podem assinar com qualquer time.'},
+  {m:3,f:'entre',t:'Draft',x:'No fim de abril, em três dias e sete rodadas, os times escolhem os novos jogadores vindos das universidades. Os piores da temporada escolhem primeiro, e as escolhas podem ser trocadas.',l:['#times','Conhecer os 32 times']},
+  {m:4,f:'entre',t:'Sai a tabela da próxima temporada',x:'A liga divulga os jogos de todas as 18 semanas, com datas e horários. Os times voltam a treinar, ainda sem contato físico (os OTAs).'},
+  {m:5,f:'entre',t:'Minicamp e férias',x:'Os times fazem o minicamp, o único treino obrigatório antes do verão nos EUA. Depois, jogadores e técnicos tiram férias até o fim de julho.'},
+  {m:6,f:'pre',t:'Training camp',x:'No fim do mês os elencos se apresentam para o training camp, a preparação intensiva para a temporada, agora com contato.'},
+  {m:7,f:'pre',t:'Pré-temporada',x:'Cada time faz três amistosos, que não contam na classificação e servem para testar jogadores novos. No fim do mês, cada time corta o elenco para 53 jogadores. Em setembro, tudo começa de novo.'}
+];
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const FASE_NOME={temp:'Temporada regular',play:'Playoffs',entre:'Entressafra',pre:'Pré-temporada'};
+(function montarAno(){
+  const hoje=new Date().getMonth();
+  const cap=t=>t[0].toUpperCase()+t.slice(1);
+  $('#anoFaixa').innerHTML=ANO.map(a=>`<a href="#ano-${a.m}" data-j class="f-${a.f}${a.m===hoje?' agora':''}" title="${cap(MESES[a.m])}: ${a.t}">${MESES[a.m].slice(0,3)}</a>`).join('');
+  $('#anoLista').innerHTML=ANO.map(a=>`<li id="ano-${a.m}" class="f-${a.f}${a.m===hoje?' agora':''}">
+    <div class="ano-mes">${MESES[a.m].slice(0,3)}<small>${MESES[a.m]}</small></div>
+    <div class="ano-txt"><span class="ano-fase">${FASE_NOME[a.f]}</span>${a.m===hoje?'<span class="chip ouro">Você está aqui</span>':''}
+    <h3>${a.t}</h3><p class="flush">${a.x}</p>${a.l?`<a class="ano-link" href="${a.l[0]}">${a.l[1]} →</a>`:''}</div></li>`).join('');
+})();
 
 /* ---------- Menu do celular: o botão "Menu" abre a lista com todas as abas ---------- */
 function fecharMenu(){document.body.classList.remove('menu-aberto');$('#menuBtn').setAttribute('aria-expanded','false');}
