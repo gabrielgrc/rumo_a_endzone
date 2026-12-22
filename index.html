@@ -304,6 +304,19 @@
 <section class="page" id="p-quiz" data-t="Escolha seu time">
   <div class="band"><div class="wrap">
     <h1>Para qual time você vai torcer?</h1>
+    <p class="mute">Se você já torce para um time, é só escolher abaixo. Se ainda não tem, faça o quiz e descubra.</p>
+    <div class="ff caminhos"><a class="btn y" href="#meuTime" data-j>Já tenho um time</a><a class="btn" href="#descobrir" data-j>Quero descobrir meu time</a></div>
+  </div></div>
+
+  <div class="band alt" id="meuTime"><div class="wrap">
+    <h2>Já tem um time?</h2>
+    <p class="mute">Toque no seu time. Os jogos dele ficam destacados com o selo "Jogo do seu time" na Início e em Jogos, e a linha dele aparece destacada na Classificação. A escolha fica guardada neste navegador.</p>
+    <div class="meuStatus" id="meuStatus" aria-live="polite"></div>
+    <div id="meuPick"></div>
+  </div></div>
+
+  <div class="band" id="descobrir"><div class="wrap">
+    <h2>Ainda não tem? Descubra no quiz</h2>
     <p class="mute">Responda cinco perguntas e receba uma sugestão. É só uma brincadeira para dar o primeiro passo: no fim, o time certo é aquele que te faz vibrar.</p>
     <form class="qz" id="quiz"></form>
     <p id="qWarn" class="small aviso" aria-live="polite"></p>
@@ -575,7 +588,7 @@ function teamPage(t){
   const rivals=T.filter(x=>x[3]===conf&&x[4]===div&&x!==t);
   const ink=light(c1)?'#111':'#fff';
   $('#teamPage').innerHTML=`
-  <div class="band th" style="background:${c1};color:${ink};border-bottom:8px solid ${c2}"><div class="wrap">${badge(t)}<div><h1>${name}</h1><p>${city} · ${conf} ${div}</p></div></div></div>
+  <div class="band th" style="background:${c1};color:${ink};border-bottom:8px solid ${c2}"><div class="wrap">${badge(t)}<div><h1>${name}</h1><p>${city} · ${conf} ${div}</p><button type="button" class="meuBtn" data-meu="${ab}"></button></div></div></div>
   <div class="band"><div class="wrap">
     <a class="btn back" href="#times">← Todos os times</a>
     <div class="tstats">
@@ -592,6 +605,7 @@ function teamPage(t){
     <p class="small mute nota">Ainda em dúvida? <a href="#quiz">Faça o quiz e descubra seu time</a>.</p>
   </div></div>`;
   teamSeason(ab);
+  botoesMeu();
   return name;
 }
 
@@ -614,9 +628,9 @@ $('#quiz').addEventListener('submit',e=>{
   const [best,...rest]=ranked.slice(0,3).map(r=>r[0]);
   const ink=light(best[6])?'#111':'#fff';
   const r=$('#qRes');
-  r.innerHTML=`<div class="top" style="background:${best[6]};color:${ink};border-bottom:6px solid ${best[7]}">${badge(best)}<div><span class="small">Seu time pode ser</span><h2 class="flush">${best[1]}</h2><a class="forte" href="#time-${best[0].toLowerCase()}">Conheça o time</a></div></div>
+  r.innerHTML=`<div class="top" style="background:${best[6]};color:${ink};border-bottom:6px solid ${best[7]}">${badge(best)}<div><span class="small">Seu time pode ser</span><h2 class="flush">${best[1]}</h2><a class="forte" href="#time-${best[0].toLowerCase()}">Conheça o time</a> <button type="button" class="meuBtn" data-meu="${best[0]}"></button></div></div>
   <div class="more">Também combinam com você: ${rest.map(t=>`<a href="#time-${t[0].toLowerCase()}">${t[1]}</a>`).join(' e ')}. <button type="button" id="qAgain">Refazer</button></div>`;
-  r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'nearest'});
+  r.classList.add('on');botoesMeu();r.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 $('#qRes').addEventListener('click',e=>{if(e.target.id==='qAgain'){$('#quiz').reset();$('#qRes').classList.remove('on');$('#quiz').scrollIntoView({behavior:'smooth'});}});
 
@@ -669,13 +683,38 @@ async function carregar(url,idade){
 let MEU='';
 try{MEU=localStorage.getItem('rae-meu-time')||'';}catch(e){}
 $$('.favSel').forEach(s=>{s.innerHTML='<option value="">Nenhum</option>'+[...T].sort((a,b)=>a[1].localeCompare(b[1])).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');s.value=MEU;});
-document.addEventListener('change',e=>{
-  if(!e.target.classList.contains('favSel'))return;
-  MEU=e.target.value;
+/* Um único "meu time" para o site inteiro: escolhido na página "Escolha seu time",
+   no resultado do quiz, na página do time ou no "Destacar meu time" de Jogos e Classificação. */
+function definirMeu(ab){
+  MEU=ab||'';
   try{MEU?localStorage.setItem('rae-meu-time',MEU):localStorage.removeItem('rae-meu-time');}catch(err){}
   $$('.favSel').forEach(s=>s.value=MEU);
+  seletorMeu();botoesMeu();
   atualizar();
+}
+document.addEventListener('change',e=>{if(e.target.classList.contains('favSel'))definirMeu(e.target.value);});
+
+/* Página "Escolha seu time": grade com os 32 times para quem já torce para um */
+function seletorMeu(){
+  const t=MEU&&byId[MEU.toLowerCase()];
+  $('#meuStatus').innerHTML=t
+    ?`<div class="meuAtual">${badge(t)}<div><span class="small mute">Seu time</span><b>${t[1]}</b></div><a class="btn" href="#time-${t[0].toLowerCase()}">Ver a página do time</a><button type="button" data-meu-limpar>Remover</button></div>`
+    :'<p class="small mute flush">Nenhum time escolhido ainda.</p>';
+  $('#meuPick').innerHTML=['AFC','NFC'].map(c=>`<h3>${c==='AFC'?'AFC · Conferência Americana':'NFC · Conferência Nacional'}</h3><div class="meuGrade">${
+    T.filter(x=>x[3]===c).sort((a,b)=>a[1].localeCompare(b[1])).map(x=>`<button type="button" data-escolher="${x[0]}" aria-pressed="${x[0]===MEU}">${badge(x)}<span>${x[1]}</span></button>`).join('')}</div>`).join('');
+}
+/* Botões "Este é o meu time" (página do time e resultado do quiz) */
+function botoesMeu(){
+  $$('.meuBtn').forEach(b=>{const eu=b.dataset.meu===MEU;b.setAttribute('aria-pressed',eu);b.textContent=eu?'✓ É o meu time':'Este é o meu time';});
+}
+document.addEventListener('click',e=>{
+  const esc=e.target.closest('[data-escolher]');
+  if(esc){definirMeu(esc.dataset.escolher===MEU?'':esc.dataset.escolher);return;}
+  if(e.target.closest('[data-meu-limpar]')){definirMeu('');return;}
+  const b=e.target.closest('.meuBtn');
+  if(b)definirMeu(b.dataset.meu===MEU?'':b.dataset.meu);
 });
+seletorMeu();
 
 /* Time pela sigla; times fora da nossa lista (ex.: "a definir" nos playoffs) ganham um selo cinza */
 function timeDe(ab,nome){
@@ -891,7 +930,7 @@ async function mostrarOdds(id){
 function oddsAbertas(){ABERTOS.forEach(id=>mostrarOdds(id));}
 document.addEventListener('click',e=>{
   let b=e.target.closest('[data-odds]');
-  if(!b&&!e.target.closest('a,button,select,.odds'))b=e.target.closest('.game,.res')?.querySelector('[data-odds]');   // clique no próprio confronto
+  if(!b&&!e.target.closest('a,button,select,.odds'))b=e.target.closest('.game,.jres')?.querySelector('[data-odds]');   // clique no próprio confronto
   if(!b)return;
   const id=b.dataset.odds, abrir=!ABERTOS.has(id);
   abrir?ABERTOS.add(id):ABERTOS.delete(id);
@@ -912,7 +951,7 @@ function linhaResultado(g){
       ${badge(t)}<span class="nm"><span class="full">${esc(t[1])}</span><span class="curto">${esc(apelido(t))}</span></span>
       <span class="pl">${placar?esc(x.pts):''}</span></${link?'a':'span'}>`;
   };
-  return `<article class="res${meu?' meu':''}">${meu?'<span class="chip seu res-seu">Jogo do seu time</span>':''}
+  return `<article class="jres${meu?' meu':''}">${meu?'<span class="chip seu res-seu">Jogo do seu time</span>':''}
     <div class="cal" aria-label="${esc(cap(fDia.format(g.data)))}"><span>${dia}</span><b>${dm}</b><span>${hora(g.data)}</span></div>
     <div class="rtimes">${lado(g.fora)}${lado(g.casa)}</div>
     <div class="rpe small mute"><span class="rst">${statusJogo(g)}</span>${g.local?`<span>Estádio: ${esc(g.local)}</span>`:''}</div>
@@ -947,7 +986,7 @@ async function faixaHome(){
     $('#hgTit').textContent=resultados?'Últimos resultados':'Próximos jogos';
     $('#homeGames').classList.remove('topo');
     $('#hgList').className=resultados?'resultados':'games';
-    $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):meuPrimeiro([...prox,...fins]).slice(0,4).map(cartaoJogo).join('');
+    $('#hgList').innerHTML=resultados?jogos.map(linhaResultado).join(''):meuPrimeiro(prox).slice(0,4).map(cartaoJogo).join('');
     $('#homeNext').hidden=true;
     $('#hgActs').hidden=false;
   }
