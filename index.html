@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumo à Endzone</title>
-<meta name="claude:search" content="Site em português sobre a NFL para brasileiros que estão começando a acompanhar o futebol americano. Traz o placar dos jogos ao vivo e a classificação atualizada automaticamente, um guia para iniciantes com simulador de descidas, posições com diagrama do campo, glossário, regras e penalidades, os 32 times, um quiz para escolher um time e onde assistir no Brasil. Visual grafite e dourado, com o desenho de um gramado verde como numa transmissão esportiva. Também chamado de Rumo à Endzone.">
+<meta name="claude:search" content="Site em português sobre a NFL para brasileiros que estão começando a acompanhar o futebol americano. Traz o placar dos jogos ao vivo e a classificação atualizada automaticamente, um guia para iniciantes com simulador de descidas, posições com diagrama do campo, glossário, regras e penalidades, os 32 times, um quiz para escolher um time, a história do Super Bowl, os jogos da NFL no Brasil e onde assistir no Brasil. Visual grafite e dourado, com o desenho de um gramado verde como numa transmissão esportiva. Também chamado de Rumo à Endzone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,6 +28,8 @@
     <a href="#regras">Regras</a>
     <a href="#glossario">Glossário</a>
     <a href="#times">Times</a>
+    <a href="#superbowl">Super Bowl</a>
+    <a href="#brasil">NFL no Brasil</a>
     <a href="#quiz">Escolha seu time</a>
     <a href="#assistir">Onde assistir</a>
     <a href="#sobre">Sobre</a>
@@ -311,6 +313,109 @@
 
 <section class="page" id="p-time" data-t="Time"><div id="teamPage"></div></section>
 
+<!-- ============ SUPER BOWL ============ -->
+
+<section class="page" id="p-superbowl" data-t="Super Bowl">
+  <div class="band hero"><div class="wrap">
+    <h1>Super Bowl: a grande final da NFL</h1>
+    <p>Um jogo único, em campo neutro, que decide o campeão da temporada e para os Estados Unidos.</p>
+    <div class="sbprox">
+      <span class="sbprox-tag">Próximo Super Bowl</span>
+      <b class="sbprox-ed">Super Bowl LXI</b>
+      <div class="sbprox-conta" id="sbConta" aria-live="polite"></div>
+      <ul class="sbprox-info">
+        <li><span>Data</span>Domingo, 14 de fevereiro de 2027</li>
+        <li><span>Estádio</span>SoFi Stadium, em Inglewood (região de Los Angeles)</li>
+        <li><span>Show do intervalo</span>Jay-Z</li>
+        <li><span>Temporada</span>2026, a atual</li>
+      </ul>
+      <p class="small sbprox-nota">Quem vai jogar sai dos playoffs de janeiro. Acompanhe na <a href="#classificacao">corrida aos playoffs</a> e veja <a href="#assistir">onde assistir</a>.</p>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>O que é o Super Bowl</h2>
+    <div class="grid largo">
+      <div class="card"><h3>A final de uma temporada</h3><p class="flush">Os campeões da AFC e da NFC se enfrentam num jogo só, sem ida e volta. Como é disputado em fevereiro, no começo do ano seguinte, o Super Bowl de 2027 é a final da temporada 2026.</p></div>
+      <div class="card"><h3>Contado em números romanos</h3><p class="flush">Cada edição ganha um número romano. O Super Bowl I foi jogado em janeiro de 1967, e o de 2027 é o LXI (61). A única exceção foi a 50ª edição, em 2016, chamada só de "Super Bowl 50".</p></div>
+      <div class="card"><h3>Campo escolhido anos antes</h3><p class="flush">A sede é definida com anos de antecedência e não depende de quem chega à final. Só duas vezes um time jogou em casa: os Buccaneers no Super Bowl LV e os Rams no LVI. Os dois venceram.</p></div>
+      <div class="card"><h3>O troféu Vince Lombardi</h3><p class="flush">O troféu de prata leva o nome do técnico dos Green Bay Packers, campeões das duas primeiras edições. Cada jogador e membro da equipe campeã também ganha um anel.</p></div>
+      <div class="card"><h3>O show do intervalo</h3><p class="flush">O intervalo é mais longo que o normal para um show de grandes artistas, montado e desmontado no gramado em poucos minutos. Para muita gente, é tão esperado quanto o jogo.</p></div>
+      <div class="card"><h3>Os comerciais e as festas</h3><p class="flush">Costuma ser a transmissão mais vista do ano nos EUA. As marcas estreiam propagandas caras durante o jogo, e muita gente se reúne em festas para assistir, como num jogo de Copa do Mundo.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>O caminho até o Super Bowl</h2>
+    <p class="mute">Catorze times vão aos playoffs, sete por conferência. É mata-mata: perdeu, está fora.</p>
+    <ol class="sbcaminho">
+      <li><b>1</b><h3>Wild card</h3><p>12 times, 6 jogos. O 1º colocado de cada conferência folga.</p><span>Janeiro</span></li>
+      <li><b>2</b><h3>Semifinais de conferência</h3><p>8 times, 4 jogos. Chamada de rodada divisional.</p><span>Janeiro</span></li>
+      <li><b>3</b><h3>Finais de conferência</h3><p>4 times, 2 jogos. Saem os campeões da AFC e da NFC.</p><span>Janeiro</span></li>
+      <li class="sbfinal"><b>4</b><h3>Super Bowl</h3><p>2 times, 1 jogo, em campo neutro. Quem vence é o campeão.</p><span>Fevereiro</span></li>
+    </ol>
+    <p class="small mute nota">Nos playoffs, o time mais bem colocado joga em casa. Não existe empate: a prorrogação continua até alguém marcar.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Ranking de títulos</h2>
+    <p class="mute">Toque num time para ver a página dele. O número menor mostra quantas finais o time disputou.</p>
+    <div class="sbrank" id="sbRank"></div>
+    <div class="card sbnunca"><h3>Ainda sem título</h3><p class="flush" id="sbNunca"></p></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>Todos os campeões</h2>
+    <div class="sbfiltro"><label for="sbFiltro">Mostrar as finais de um time</label><select id="sbFiltro"><option value="">Todos os times</option></select></div>
+    <div class="tbl"><table class="stack sbtab">
+      <thead><tr><th>Edição e ano do jogo</th><th>Temporada</th><th>Campeão</th><th>Placar</th><th>Vice</th></tr></thead>
+      <tbody id="sbTab"></tbody>
+    </table></div>
+    <p class="small mute nota">Os times aparecem com o nome e a cidade de hoje. Alguns títulos foram conquistados em outra cidade: os Colts em Baltimore, os Raiders em Oakland e Los Angeles e os Rams em St. Louis. "Prorr." indica que o jogo foi para a prorrogação.</p>
+  </div></div>
+</section>
+
+<!-- ============ NFL NO BRASIL ============ -->
+
+<section class="page" id="p-brasil" data-t="NFL no Brasil">
+  <div class="band hero"><div class="wrap">
+    <h1>A NFL no Brasil</h1>
+    <p>Desde 2024 a liga joga partidas oficiais por aqui, com estádios lotados e o hino cantado a plenos pulmões.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Os jogos já disputados no Brasil</h2>
+    <p class="mute">Jogos da temporada regular, que valem tanto quanto qualquer outro na classificação.</p>
+    <div class="brjogos" id="brJogos"></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>O que vem por aí</h2>
+    <div class="grid largo">
+      <div class="card"><h3>Mais jogos no Rio</h3><p class="flush">A NFL fechou acordo para fazer pelo menos três jogos da temporada regular no Rio de Janeiro ao longo de cinco temporadas, a partir de 2026. O Maracanã recebeu o primeiro.</p></div>
+      <div class="card"><h3>E em 2027?</h3><p class="flush">O jogo da próxima temporada no Brasil ainda não foi anunciado. A liga costuma revelar os jogos internacionais no começo do ano, e a tabela completa sai em maio. Veja <a href="#ano" data-ir="comece">o ano da NFL mês a mês</a>.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Brasileiros na NFL</h2>
+    <div class="grid largo">
+      <div class="card brpessoa"><span class="chip ouro">Kicker</span><h3>Cairo Santos</h3><p>Nascido em Limeira (SP) e criado em Brasília, foi aos EUA ainda adolescente, no ensino médio, querendo jogar futebol. Virou chutador e estreou na NFL em 2014, pelo Kansas City Chiefs.</p><p class="flush">É considerado o primeiro brasileiro a jogar na liga. Passou também por Jets, Rams, Buccaneers e Titans antes de se firmar no Chicago Bears, onde está desde 2020.</p></div>
+      <div class="card brpessoa"><span class="chip fora">Outros caminhos</span><h3>Quem tentou chegar lá</h3><p class="flush">Outros brasileiros já fizeram parte de elencos da liga, como o defensor Durval Queiroz Neto, o "Duzão", que esteve no time de treino do Miami Dolphins. Chegar a um jogo oficial, porém, é raro: Cairo segue como a grande referência.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>O futebol americano jogado no Brasil</h2>
+    <div class="grid largo">
+      <div class="card"><h3>Campeonatos nacionais</h3><p class="flush">O Brasil tem times em todas as regiões. A Confederação Brasileira de Futebol Americano (CBFA) organiza a Superliga, a principal competição do país, cuja final é o Brasil Bowl. Também há campeonatos estaduais.</p></div>
+      <div class="card"><h3>Flag football, o jogo sem derrubadas</h3><p class="flush">Em vez de derrubar o adversário, a defesa arranca uma fita (a <i>flag</i>) presa na cintura de quem está com a bola. Os times costumam ter cinco jogadores, e o equipamento é simples. A modalidade estreia nas Olimpíadas em Los Angeles 2028.</p></div>
+      <div class="card"><h3>Quer jogar?</h3><p class="flush">Muitos times aceitam iniciantes e fazem seletivas abertas. Procure pelo time da sua cidade nas redes sociais ou pelas federações estaduais. Antes, vale revisar <a href="#comece">as regras básicas</a> e <a href="#posicoes">as posições</a>.</p></div>
+    </div>
+    <p class="small mute nota">Quer assistir aos jogos da NFL daqui? Veja <a href="#assistir">onde assistir no Brasil</a>.</p>
+  </div></div>
+</section>
+
 <!-- ============ QUIZ ============ -->
 
 <section class="page" id="p-quiz" data-t="Escolha seu time">
@@ -377,7 +482,7 @@
 
 <footer class="band"><div class="wrap">
   <div class="rodape-marca"><img src="img/logo-marca.png" alt=""><div><b class="marca">Rumo à Endzone</b><br><span class="small">A NFL explicada em português. Site independente, sem ligação oficial com a liga.</span></div></div>
-  <nav aria-label="Rodapé"><a href="#placar">Jogos</a><a href="#classificacao">Classificação</a><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
+  <nav aria-label="Rodapé"><a href="#placar">Jogos</a><a href="#classificacao">Classificação</a><a href="#comece">Comece por aqui</a><a href="#glossario">Glossário</a><a href="#times">Times</a><a href="#superbowl">Super Bowl</a><a href="#brasil">NFL no Brasil</a><a href="#assistir">Onde assistir</a><a href="#sobre">Sobre</a></nav>
 </div></footer>
 
 <script>
@@ -1123,12 +1228,12 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-retry]')){e.tar
 /* ---------- Comece por aqui: "O ano da NFL" (linha do tempo mês a mês) ----------
    m = mês (0 = janeiro). f = fase: temp, play, entre, pre. A ordem começa em setembro. */
 const ANO=[
-  {m:8,f:'temp',t:'Começa a temporada regular',x:'O primeiro jogo é numa quinta-feira à noite, tradicionalmente na casa do atual campeão. No domingo seguinte entram em campo quase todos os 32 times. Nos últimos anos, o Brasil recebeu um jogo em setembro: São Paulo em 2024 e 2025 e o Maracanã, no Rio, em 2026.',l:['#placar','Ver os jogos da rodada']},
+  {m:8,f:'temp',t:'Começa a temporada regular',x:'O primeiro jogo é numa quinta-feira à noite, tradicionalmente na casa do atual campeão. No domingo seguinte entram em campo quase todos os 32 times. Nos últimos anos, o Brasil recebeu um jogo em setembro: São Paulo em 2024 e 2025 e o Maracanã, no Rio, em 2026.',l:['#brasil','Os jogos da NFL no Brasil']},
   {m:9,f:'temp',t:'A temporada a todo vapor',x:'Jogos aos domingos, às quintas e às segundas à noite. Os times começam a cumprir a semana de folga (bye week), e a liga leva partidas para fora dos EUA, como Londres.'},
   {m:10,f:'temp',t:'Prazo de trocas e Dia de Ação de Graças',x:'No começo do mês termina o prazo para os times trocarem jogadores entre si. Na quarta quinta-feira, feriado de Ação de Graças nos EUA, há três jogos no mesmo dia, e Detroit Lions e Dallas Cowboys sempre jogam em casa.'},
   {m:11,f:'temp',t:'Reta final e corrida aos playoffs',x:'Cada vitória pesa: os times brigam pelas sete vagas de cada conferência e começam a garantir a classificação. Nos últimos anos, a liga também marcou jogos no dia de Natal.',l:['#classificacao','Ver a corrida aos playoffs']},
   {m:0,f:'play',t:'Última rodada e playoffs',x:'A 18ª e última semana da temporada regular acontece no começo do mês. Depois vem o mata-mata: rodada de wild card (o 1º de cada conferência folga), semifinais de conferência e as finais da AFC e da NFC, que definem quem vai ao Super Bowl.'},
-  {m:1,f:'play',t:'Super Bowl',x:'Os campeões da AFC e da NFC decidem o título num domingo de fevereiro, em campo escolhido anos antes. Na semana anterior acontece o Pro Bowl, o jogo das estrelas. Acabou o Super Bowl, começa a entressafra.'},
+  {m:1,f:'play',t:'Super Bowl',x:'Os campeões da AFC e da NFC decidem o título num domingo de fevereiro, em campo escolhido anos antes. Na semana anterior acontece o Pro Bowl, o jogo das estrelas. Acabou o Super Bowl, começa a entressafra.',l:['#superbowl','Tudo sobre o Super Bowl']},
   {m:2,f:'entre',t:'Combine e mercado de jogadores',x:'No começo do mês termina o Combine, uma semana de testes físicos dos universitários que vão entrar no Draft. Em meados de março abre a free agency: jogadores com contrato encerrado podem assinar com qualquer time.'},
   {m:3,f:'entre',t:'Draft',x:'No fim de abril, em três dias e sete rodadas, os times escolhem os novos jogadores vindos das universidades. Os piores da temporada escolhem primeiro, e as escolhas podem ser trocadas.',l:['#times','Conhecer os 32 times']},
   {m:4,f:'entre',t:'Sai a tabela da próxima temporada',x:'A liga divulga os jogos de todas as 18 semanas, com datas e horários. Os times voltam a treinar, ainda sem contato físico (os OTAs).'},
@@ -1147,6 +1252,91 @@ const FASE_NOME={temp:'Temporada regular',play:'Playoffs',entre:'Entressafra',pr
     <div class="ano-txt"><span class="ano-fase">${FASE_NOME[a.f]}</span>${a.m===hoje?'<span class="chip ouro">Você está aqui</span>':''}
     <h3>${a.t}</h3><p class="flush">${a.x}</p>${a.l?`<a class="ano-link" href="${a.l[0]}">${a.l[1]} →</a>`:''}</div></li>`).join('');
 })();
+
+/* ============================================================
+   FASE 2 · SUPER BOWL E NFL NO BRASIL
+   ============================================================ */
+
+/* ---------- Super Bowl: todas as finais ----------
+   Posição no array = edição - 1 (o 1º item é o Super Bowl I, de janeiro de 1967).
+   [campeão, vice, pontos do campeão, pontos do vice, foi para a prorrogação].
+   Siglas da franquia de hoje (ex.: IND para os Baltimore Colts). Acrescentar uma linha a cada nova final. */
+const SB=[
+ ['GB','KC',35,10],['GB','LV',33,14],['NYJ','IND',16,7],['KC','MIN',23,7],['IND','DAL',16,13],
+ ['DAL','MIA',24,3],['MIA','WAS',14,7],['MIA','MIN',24,7],['PIT','MIN',16,6],['PIT','DAL',21,17],
+ ['LV','MIN',32,14],['DAL','DEN',27,10],['PIT','DAL',35,31],['PIT','LAR',31,19],['LV','PHI',27,10],
+ ['SF','CIN',26,21],['WAS','MIA',27,17],['LV','WAS',38,9],['SF','MIA',38,16],['CHI','NE',46,10],
+ ['NYG','DEN',39,20],['WAS','DEN',42,10],['SF','CIN',20,16],['SF','DEN',55,10],['NYG','BUF',20,19],
+ ['WAS','BUF',37,24],['DAL','BUF',52,17],['DAL','BUF',30,13],['SF','LAC',49,26],['DAL','PIT',27,17],
+ ['GB','NE',35,21],['DEN','GB',31,24],['DEN','ATL',34,19],['LAR','TEN',23,16],['BAL','NYG',34,7],
+ ['NE','LAR',20,17],['TB','LV',48,21],['NE','CAR',32,29],['NE','PHI',24,21],['PIT','SEA',21,10],
+ ['IND','CHI',29,17],['NYG','NE',17,14],['PIT','ARI',27,23],['NO','IND',31,17],['GB','PIT',31,25],
+ ['NYG','NE',21,17],['BAL','SF',34,31],['SEA','DEN',43,8],['NE','SEA',28,24],['DEN','CAR',24,10],
+ ['NE','ATL',34,28,1],['PHI','NE',41,33],['NE','LAR',13,3],['KC','SF',31,20],['TB','KC',31,9],
+ ['LAR','CIN',23,20],['KC','PHI',38,35],['KC','SF',25,22,1],['PHI','KC',40,22],['SEA','NE',29,13]
+];
+function paraRomano(n){
+  if(n===50)return '50';
+  return [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((r,[v,l])=>{while(n>=v){r+=l;n-=v;}return r;},'');
+}
+const SBX=SB.map(([c,v,pc,pv,ot],i)=>({n:i+1,ed:paraRomano(i+1),temp:1966+i,c,v,pc,pv,ot}));
+const nomeT=ab=>byId[ab.toLowerCase()][1];
+const linkT=ab=>`<a class="sbtime" href="#time-${ab.toLowerCase()}">${badge(byId[ab.toLowerCase()])}<span>${nomeT(ab)}</span></a>`;
+
+/* Ranking: títulos, depois finais disputadas, depois o título mais recente */
+{
+  const st={};T.forEach(t=>st[t[0]]={t:0,f:0,ult:0});
+  SBX.forEach(g=>{st[g.c].t++;st[g.c].f++;st[g.c].ult=g.n;st[g.v].f++;});
+  const ord=Object.entries(st).filter(([,x])=>x.t).sort((a,b)=>b[1].t-a[1].t||b[1].f-a[1].f||b[1].ult-a[1].ult);
+  $('#sbRank').innerHTML=ord.map(([ab,x])=>`<a href="#time-${ab.toLowerCase()}">${badge(byId[ab.toLowerCase()])}<span class="n">${nomeT(ab)}</span><span class="sbn"><b>${x.t}</b>${x.t===1?'título':'títulos'}<small>${x.f} ${x.f===1?'final':'finais'}</small></span></a>`).join('');
+  const nunca=Object.entries(st).filter(([,x])=>!x.t).sort((a,b)=>b[1].f-a[1].f||nomeT(a[0]).localeCompare(nomeT(b[0])));
+  $('#sbNunca').innerHTML=nunca.map(([ab,x])=>`<a href="#time-${ab.toLowerCase()}">${nomeT(ab)}</a> <span class="mute">(${x.f?x.f+(x.f===1?' final':' finais'):'nunca foi à final'})</span>`).join(' · ');
+}
+
+/* Tabela de campeões, da mais recente para a mais antiga, com filtro por time */
+$('#sbFiltro').insertAdjacentHTML('beforeend',[...T].sort((a,b)=>a[1].localeCompare(b[1])).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join(''));
+function sbTabela(){
+  const f=$('#sbFiltro').value;
+  const lin=SBX.filter(g=>!f||g.c===f||g.v===f).reverse();
+  $('#sbTab').innerHTML=lin.length?lin.map(g=>`<tr${f?` class="${g.c===f?'ganhou':'perdeu'}"`:''}>
+    <td data-l="Edição"><b>${g.ed}</b><small class="mute"> ${g.temp+1}</small></td>
+    <td data-l="Temporada"><span class="sbtemp-r">temporada </span>${g.temp}</td>
+    <td data-l="Campeão">${linkT(g.c)}</td>
+    <td data-l="Placar" class="sbplac">${g.pc} a ${g.pv}${g.ot?' <span class="chip fora">prorr.</span>':''}</td>
+    <td data-l="Vice">${linkT(g.v)}</td></tr>`).join('')
+    :`<tr><td colspan="5">O ${nomeT(f)} ainda não disputou um Super Bowl.</td></tr>`;
+}
+$('#sbFiltro').addEventListener('change',sbTabela);
+sbTabela();
+
+/* Contagem regressiva para o próximo Super Bowl (conta dias no fuso de Brasília) */
+const PROX_SB={ed:'LXI',data:'2027-02-14'};
+function sbConta(){
+  const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+  const dias=Math.round((Date.parse(PROX_SB.data)-Date.parse(hoje))/864e5);
+  $('#sbConta').innerHTML=dias>1?`Faltam <b>${dias}</b> dias`:dias===1?'<b>É amanhã!</b>':dias===0?'<b>É hoje!</b>':`O Super Bowl ${PROX_SB.ed} já foi disputado`;
+}
+sbConta();
+
+/* ---------- NFL no Brasil: jogos da temporada regular disputados no país ---------- */
+const BR=[
+  {ano:2024,data:'6 de setembro de 2024 (sexta-feira)',sem:'Semana 1',cidade:'São Paulo',est:'Neo Química Arena (Arena Corinthians)',v:['PHI',34],d:['GB',29],pub:'47.236',x:'O primeiro jogo da NFL na América do Sul.'},
+  {ano:2025,data:'5 de setembro de 2025 (sexta-feira)',sem:'Semana 1',cidade:'São Paulo',est:'Neo Química Arena (Arena Corinthians)',v:['LAC',27],d:['KC',21],pub:'47.627',x:'Justin Herbert lançou três passes para touchdown e os Chargers bateram o rival de divisão, apesar da maioria da torcida a favor dos Chiefs.'},
+  {ano:2026,data:'27 de setembro de 2026 (domingo)',sem:'Semana 3',cidade:'Rio de Janeiro',est:'Maracanã',v:['BAL',34],d:['DAL',31],pub:'72.792',x:'Primeiro jogo da NFL no Rio. Tyler Loop acertou um field goal de 56 jardas no último segundo, e o público foi o maior da NFL no Brasil.'}
+];
+$('#brJogos').innerHTML=[...BR].reverse().map(j=>`<article class="card brjogo">
+  <div class="brtopo"><b>${j.ano}</b><span>${j.cidade}<small>${j.est}</small></span></div>
+  <div class="brplac">
+    <a href="#time-${j.v[0].toLowerCase()}" class="venc">${badge(byId[j.v[0].toLowerCase()])}<span>${nomeT(j.v[0])}</span><b>${j.v[1]}</b></a>
+    <a href="#time-${j.d[0].toLowerCase()}">${badge(byId[j.d[0].toLowerCase()])}<span>${nomeT(j.d[0])}</span><b>${j.d[1]}</b></a>
+  </div>
+  <p class="flush">${j.x}</p>
+  <ul class="brinfo"><li>${j.data}</li><li>${j.sem} da temporada ${j.ano}</li><li>Público: ${j.pub}</li></ul>
+</article>`).join('');
+
+/* Links que levam a um trecho de outra página (ex.: "O ano da NFL", dentro de Comece por aqui) */
+let ALVO=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ir]');if(a){e.preventDefault();ALVO=a.getAttribute('href');location.hash=a.dataset.ir;}});
 
 /* ---------- Menu do celular: o botão "Menu" abre a lista com todas as abas ---------- */
 function fecharMenu(){document.body.classList.remove('menu-aberto');$('#menuBtn').setAttribute('aria-expanded','false');}
@@ -1172,6 +1362,7 @@ function route(){
   if(key==='comece')fitLabels();
   PAGINA=key;atualizar();
   window.scrollTo(0,0);
+  if(ALVO){const el=$(ALVO);ALVO=null;if(el)requestAnimationFrame(()=>el.scrollIntoView());}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-j]');if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}});
 addEventListener('hashchange',route);
